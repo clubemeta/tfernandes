@@ -436,7 +436,7 @@ footer a:hover{color:var(--ink)}
             <li>Tabela de fundos de clareamento do nível 1 ao 10</li>
             <li>Cartelas de cor: Verão, Inverno, Primavera e Outono</li>
           </ul>
-          <button class="btn btn-line" data-open="guia" data-oferta="mlj545ga" data-preco="47">Quero o PDF · R$ 47</button>
+          <button class="btn btn-line" data-open="guia" data-oferta="pdf" data-preco="47">Quero o PDF · R$ 47</button>
           <div class="trust"><span>Acesso imediato</span><span>7 dias de garantia</span></div>
         </div>
         <div class="plan main reveal">
@@ -493,7 +493,7 @@ footer a:hover{color:var(--ink)}
       <p>App + PDF por R$ 67 ou só o PDF por R$ 47. Acesso imediato e 7 dias de garantia.</p>
       <div class="ctas">
         <button class="btn btn-ink" data-open="guia" data-oferta="ethwnz6o" data-preco="67">Quero o App · R$ 67</button>
-        <button class="btn btn-line" data-open="guia" data-oferta="mlj545ga" data-preco="47">Só o PDF · R$ 47</button>
+        <button class="btn btn-line" data-open="guia" data-oferta="pdf" data-preco="47">Só o PDF · R$ 47</button>
       </div>
     </div>
   </section>
@@ -531,7 +531,11 @@ footer a:hover{color:var(--ink)}
 
 <script>
 (function(){
-  var CHECKOUT='https://pay.hotmart.com/K97814978W?off=';var oferta='ethwnz6o';
+  // Links de pagamento: APP = produto 5025376 (libera o app). PDF = produto só PDF (cole o link quando criar).
+  var CHECKOUT_APP='https://pay.hotmart.com/K97814978W?off=ethwnz6o';
+  var CHECKOUT_PDF='https://pay.hotmart.com/F108751236D?off=i9bl4mp6';
+  var oferta='ethwnz6o';
+  if(!CHECKOUT_PDF)document.querySelectorAll('[data-oferta="pdf"]').forEach(function(b){var card=b.closest('.plan');if(card){card.style.display='none';var g=card.parentNode;g.style.gridTemplateColumns='1fr';g.style.maxWidth='560px';g.style.margin='0 auto'}else b.style.display='none'});
   var GRUPO='https://chat.whatsapp.com/CajLi7xWHHmCAXA31n5Ygy';
   var SB='https://wyyihmlohqvnkzdclnfc.supabase.co/rest/v1/leads';
   var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5eWlobWxvaHF2bmt6ZGNsbmZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjA1MjQsImV4cCI6MjExMTY5NjUyNH0._1W5SQQnkFVtEuYppeNagFO2zlPN488WfSAMBnnGmJU';
@@ -541,7 +545,7 @@ footer a:hover{color:var(--ink)}
   function open(id){var m=document.getElementById('m-'+id);if(!m)return;last=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){var i=m.querySelector('input');if(i)i.focus()},60)}
   function close(m){m.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
   document.addEventListener('click',function(e){
-    var o=e.target.closest('[data-open]');if(o){e.preventDefault();if(o.dataset.oferta){oferta=o.dataset.oferta;var pdf=oferta==='mlj545ga';document.getElementById('g-btn').textContent='Ir para o pagamento · R$ '+o.dataset.preco;document.getElementById('g-sub').textContent=pdf?'O PDF chega no seu e-mail logo após a confirmação do pagamento.':'Use o e-mail que você vai usar no app. Ele já vai preenchido no checkout.'}open(o.getAttribute('data-open'));return}
+    var o=e.target.closest('[data-open]');if(o){e.preventDefault();if(o.dataset.oferta){oferta=o.dataset.oferta;var pdf=oferta==='pdf';document.getElementById('g-btn').textContent='Ir para o pagamento · R$ '+o.dataset.preco;document.getElementById('g-sub').textContent=pdf?'O PDF chega no seu e-mail logo após a confirmação do pagamento.':'Use o e-mail que você vai usar no app. Ele já vai preenchido no checkout.'}open(o.getAttribute('data-open'));return}
     var c=e.target.closest('[data-close]');if(c){close(c.closest('.modal'));return}
     if(e.target.classList&&e.target.classList.contains('modal'))close(e.target);
   });
@@ -563,7 +567,7 @@ footer a:hover{color:var(--ink)}
       if(!nome||!okMail){(!nome?f.nome:f.email).focus();return}
       var tipo=f.getAttribute('data-form'),btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Abrindo…';
       var dest;
-      if(tipo==='guia'){dest=CHECKOUT+oferta+'&buyerName='+encodeURIComponent(nome)+'&buyerEmail='+encodeURIComponent(email)+(wa?'&buyerPhone='+wa:'')}
+      if(tipo==='guia'){var base=oferta==='pdf'?CHECKOUT_PDF:CHECKOUT_APP;dest=base+(base.indexOf('?')>-1?'&':'?')+'buyerName='+encodeURIComponent(nome)+'&buyerEmail='+encodeURIComponent(email)+(wa?'&buyerPhone='+wa:'')}
       else dest=GRUPO;
       var p=saveLead({origem:tipo==='guia'?'checkout_guia':'lista_curso',utm:(utm?utm+'&':'')+'oferta='+oferta,nome:nome,email:email,whatsapp:wa||null});
       var go=function(){location.href=dest};
