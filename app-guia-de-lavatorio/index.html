@@ -533,7 +533,7 @@ footer a:hover{color:var(--ink)}
 (function(){
   // Links de pagamento: APP = produto 5025376 (libera o app). PDF = produto só PDF (cole o link quando criar).
   var CHECKOUT_APP='https://pay.hotmart.com/K97814978W?off=ethwnz6o&checkoutMode=10';
-  var CHECKOUT_PDF='https://pay.hotmart.com/F108751236D?off=i9bl4mp6';
+  var CHECKOUT_PDF='https://pay.hotmart.com/F108751236D?off=i9bl4mp6&checkoutMode=10';
   var oferta='ethwnz6o';
   if(!CHECKOUT_PDF)document.querySelectorAll('[data-oferta="pdf"]').forEach(function(b){var card=b.closest('.plan');if(card){card.style.display='none';var g=card.parentNode;g.style.gridTemplateColumns='1fr';g.style.maxWidth='560px';g.style.margin='0 auto'}else b.style.display='none'});
   var GRUPO='https://chat.whatsapp.com/CajLi7xWHHmCAXA31n5Ygy';
