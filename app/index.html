@@ -1,1046 +1,585 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guia de Lavatório APP· Área da aluna | Thays Fernandes</title>
-<meta name="description" content="App do Guia de Lavatório: +25 receitas de tonalização, esfumado por fundo natural, diagnóstico, timers e fichas de clientes.">
-<meta name="theme-color" content="#6F4A45">
-<meta name="robots" content="noindex">
-<link rel="manifest" href="/app/manifest.webmanifest">
+<title>Guia de Lavatório 2027 · Thays Fernandes</title>
+<meta name="description" content="O app com 25 receitas de tonalização, esfumado por fundo natural, diagnóstico e timers. Da cabeleireira Thays Fernandes, especialista em mechas e análise cromática.">
+<meta name="theme-color" content="#2A1D17">
 <link rel="icon" href="/app/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Guia Lavatório">
-<meta property="og:title" content="Guia de Lavatório APP · Thays Fernandes">
-<meta property="og:description" content="O app das alunas: receitas de tonalização, diagnóstico, timers e fichas de clientes.">
-<meta property="og:image" content="https://thaysfernandes.com.br/app/og.jpg">
-<meta property="og:url" content="https://thaysfernandes.com.br/app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guia de Lavatório 2027 · Thays Fernandes">
+<meta property="og:description" content="25 receitas de tonalização no seu celular. Mais segurança na hora de tonalizar.">
+<meta property="og:image" content="https://thaysfernandes.com.br/img/og-lp.jpg">
+<meta property="og:url" content="https://thaysfernandes.com.br/">
 <meta name="twitter:card" content="summary_large_image">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Figtree:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FBDCB9; --surface:#FFF4E8; --surface2:#F5CFA6; --ink:#2B1A14; --muted:#75574A;
-  --mocha:#6F4A45; --mocha-ink:#FFF4E8; --caramel:#C4873B; --line:#E9BD92;
-  --cold:#5F7E9C; --warm:#B8692B; --alert-bg:#FFE9C7; --alert-line:#E0A54E; --rev-bg:#F3E1E6; --rev-line:#B98393;
+  --cream:#F4EDE4; --paper:#FBF7F2; --sand:#E7DACB; --taupe:#BDB3AD;
+  --ink:#2A1D17; --ink-2:#4A3A31; --muted:#7A675B; --caramel:#8A5A3B; --gold:#B98A55;
+  --line:rgba(42,29,23,.12); --radius:22px;
   color-scheme:light;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#1E1512; --surface:#2B1F1A; --surface2:#3A2A23; --ink:#F8E7D6; --muted:#C9A891;
-    --mocha:#C79A92; --mocha-ink:#1E1512; --caramel:#E0A45A; --line:#4B372E;
-    --cold:#9DB7D1; --warm:#E59A58; --alert-bg:#3A2B17; --alert-line:#A9762E; --rev-bg:#3A2830; --rev-line:#9C6E7D;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#1E1512; --surface:#2B1F1A; --surface2:#3A2A23; --ink:#F8E7D6; --muted:#C9A891;
-  --mocha:#C79A92; --mocha-ink:#1E1512; --caramel:#E0A45A; --line:#4B372E;
-  --cold:#9DB7D1; --warm:#E59A58; --alert-bg:#3A2B17; --alert-line:#A9762E; --rev-bg:#3A2830; --rev-line:#9C6E7D;
-  color-scheme:dark;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
-h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;letter-spacing:.01em;margin:0;line-height:1.1}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 150px}
-
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-.top-in{max-width:760px;margin:0 auto;display:flex;align-items:baseline;gap:10px}
-.script{font-family:Parisienne,cursive;font-weight:400;color:var(--mocha);font-size:40px;line-height:.8}
-.brand h1{font-size:22px;display:inline}
-.brand small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.year{margin-left:auto;font-family:Oswald,sans-serif;font-size:14px;border:1.5px solid var(--mocha);color:var(--mocha);border-radius:999px;padding:2px 10px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--caramel)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.02;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,60px)}
+h2 em,h1 em{font-style:italic;color:var(--caramel);font-weight:500}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:17px 30px;font:600 16px/1 Outfit,sans-serif;text-decoration:none;transition:transform .15s ease,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:#3a2a22}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:rgba(42,29,23,.05)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* nav */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.nav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.nav button{background:none;border:0;padding:9px 2px 10px;font-size:12px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
-.nav button svg{width:22px;height:22px}
-.nav button[aria-current="page"]{color:var(--mocha)}
-.timerbar{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:24;max-width:736px;margin:0 auto;background:var(--mocha);color:var(--mocha-ink);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;border:0;font-weight:600;text-align:left}
-.timerbar .t{font-family:Oswald,sans-serif;font-size:20px;margin-left:auto;font-variant-numeric:tabular-nums}
+.nav{position:sticky;top:0;z-index:50;background:rgba(244,237,228,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--caramel);font-style:italic}
+.nav nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--ink-2)}
+.nav nav a:hover{color:var(--ink)}
+.nav .aluna{padding:10px 18px;font-size:14px}
+@media(max-width:860px){.nav nav{display:none}.nav .aluna{margin-left:auto}}
 
-/* controls */
-.search{margin:16px 0 10px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
-.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.row::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--mocha);color:var(--mocha-ink);border-color:var(--mocha)}
-.seg{display:flex;background:var(--surface2);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 4px;font-size:14px;font-weight:600}
-.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 0 var(--line)}
-.label{font-size:13px;color:var(--muted);font-weight:600;margin:14px 0 6px}
-.count{font-size:13px;color:var(--muted);margin:12px 0 8px}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:calc(100svh - 64px);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(48px,7.2vw,96px);margin:18px 0 22px}
+.hero .lead{font-size:19px;color:var(--ink-2);max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .note{margin-top:18px;font-size:14px;color:var(--muted)}
+.hero-photo{position:relative;justify-self:end;width:min(100%,500px)}
+.hero-photo .frame{border-radius:260px 260px var(--radius) var(--radius);overflow:hidden;background:var(--taupe);aspect-ratio:741/858}
+.hero-photo .frame img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;background:var(--paper);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(42,29,23,.35);font-size:14px;line-height:1.35}
+.badge b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1}
+.badge.b1{left:-34px;bottom:90px}
+.badge.b2{right:-14px;top:70px}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:28px}
+  .hero-photo{justify-self:center;width:min(86%,420px);order:-1}
+  .badge.b1{left:-10px;bottom:40px}.badge.b2{right:-10px;top:30px}
+}
 
-/* strand cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{position:relative;border:0;padding:0;background:var(--surface);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
-.strand{height:150px;position:relative}
-.strand::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.10) 0 2px,transparent 2px 7px,rgba(0,0,0,.06) 7px 9px,transparent 9px 14px)}
-.art{height:180px;position:relative;overflow:hidden;background:#F3D6BA}
-.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
-.card .info{padding:10px 12px 12px}
-.card h3{font-size:19px}
-.card .meta{font-size:13px;color:var(--muted);margin-top:2px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
-.star{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:#6F4A45;display:grid;place-items:center;font-size:18px}
-.star[aria-pressed="true"]{background:#6F4A45;color:#FFF4E8}
+/* stats */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:28px 10px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1;font-weight:600}
+.stat span{font-size:14px;color:var(--muted)}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}}
 
-/* sheet */
-.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
-.sheet-h{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
-.sheet-h h2{font-size:22px;flex:1}
-.iconbtn{border:0;background:var(--surface);width:40px;height:40px;border-radius:50%;font-size:20px;display:grid;place-items:center}
-.hero{height:320px;border-radius:22px;margin:14px 0;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px}
-.hero .art{position:absolute;inset:0;height:auto}
-.refctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 10px}
-.refctl label{cursor:pointer}
-.hero .legend{position:relative;z-index:1;display:flex;gap:6px;flex-wrap:wrap}
-.pill{background:rgba(255,244,232,.92);color:#2B1A14;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.tag{border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:500}
-.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:15px}
-.box.alerta{background:var(--alert-bg);border-left:4px solid var(--alert-line)}
-.box.rev{background:var(--rev-bg);border-left:4px solid var(--rev-line)}
-.box b{display:block;margin-bottom:2px}
-.box ul{margin:4px 0 0;padding-left:18px}
-.step{background:var(--surface);border-radius:18px;padding:14px;margin:12px 0}
-.step-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
-.step-h h3{font-size:20px}
-.step-h span{color:var(--muted);font-size:13px}
-table.mix{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-table.mix td{padding:8px 0;border-bottom:1px dashed var(--line);font-size:17px}
-table.mix td:last-child{text-align:right;font-family:Oswald,sans-serif;font-size:20px}
-table.mix tr:last-child td{border-bottom:0}
-.sug{font-size:11px;font-weight:700;color:var(--rev-line);margin-left:6px;font-family:Figtree,sans-serif}
-.step-f{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
-.step-f .tm{color:var(--muted);font-size:14px;flex:1;min-width:140px}
-.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--mocha);color:var(--mocha-ink)}
-.btn.ghost{background:transparent;border:1.5px solid var(--mocha);color:var(--mocha)}
-.btn.small{padding:8px 12px;font-size:14px}
-.btn.full{width:100%;margin-top:8px}
-select.sel,input.inp,textarea.inp{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
-textarea.inp{min-height:80px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+section{padding:110px 0}
+@media(max-width:700px){section{padding:76px 0}}
+.head{max-width:720px;margin-bottom:54px}
+.head p{margin-top:18px;color:var(--ink-2);font-size:18px}
 
-/* reference */
-h2.sec{font-size:26px;margin:26px 0 10px}
-.ref{width:100%;border-collapse:collapse;background:var(--surface);border-radius:14px;overflow:hidden}
-.ref th,.ref td{padding:9px 10px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
-.ref th{font-weight:700;color:var(--muted);font-size:13px}
-.scroll{overflow-x:auto}
-.sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:6px;border:1px solid rgba(0,0,0,.1)}
-.season{background:var(--surface);border-radius:18px;padding:14px;margin:10px 0}
-.season h3{font-size:22px}
-.season p{margin:6px 0 0;font-size:15px}
-.season .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin-top:10px}
-.season .bar i{flex:1}
-ol.safe{padding-left:20px;margin:6px 0}
-ol.safe li{margin:6px 0}
+/* problem */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain{background:var(--paper);border-radius:var(--radius);padding:30px 26px;border:1px solid var(--line)}
+.pain .n{font-family:"Cormorant Garamond",serif;font-size:56px;line-height:1;color:var(--gold)}
+.pain h3{font-size:28px;margin:12px 0 10px}
+.pain p{color:var(--ink-2);font-size:16px}
+@media(max-width:860px){.pains{grid-template-columns:1fr}}
 
-/* timers */
-.timer{background:var(--surface);border-radius:18px;padding:14px;margin:12px 0}
-.timer .big{font-family:Oswald,sans-serif;font-size:52px;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0}
-.timer.alarm{outline:3px solid var(--caramel)}
-.prog{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin:8px 0}
-.prog i{display:block;height:100%;background:var(--caramel)}
-.empty{text-align:center;color:var(--muted);padding:30px 10px}
-.ficha{background:var(--surface);border-radius:16px;padding:12px 14px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
-.ficha .mini{width:14px;align-self:stretch;border-radius:7px;flex:none}
-.ficha .body{flex:1;min-width:0}
-.ficha .body p{margin:4px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
-.result{background:var(--surface);border-radius:16px;padding:12px 14px;margin:8px 0;display:flex;gap:12px;align-items:center;border:0;width:100%;text-align:left}
-.result .mini{width:44px;height:44px;border-radius:12px;flex:none}
-.result small{display:block;color:var(--muted)}
-.foot{color:var(--muted);font-size:13px;margin-top:28px;text-align:center}
-.photo{display:block;cursor:pointer}
-.ph-empty{display:grid;place-items:center;height:120px;border:2px dashed var(--line);border-radius:14px;color:var(--muted);font-weight:600;font-size:14px}
-.ph{position:relative;display:block;height:120px;border-radius:14px;overflow:hidden;background:var(--surface2)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph button{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
-.thumbs{display:flex;gap:6px;margin-top:8px}
-.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;max-width:100%}
-.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
-.labelrow{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
-.mic{border:1.5px solid var(--mocha);background:transparent;color:var(--mocha);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
-.mic[aria-pressed="true"]{background:var(--mocha);color:var(--mocha-ink)}
-.sync{font-size:13px;color:var(--muted);background:var(--surface);border-radius:12px;padding:8px 12px;margin:12px 0 0}
-.ask{background:var(--mocha);color:var(--mocha-ink);border-radius:20px;padding:16px;margin:16px 0 4px}
-.ask h3{font-size:22px}
-.ask p{margin:4px 0 10px;font-size:14px;opacity:.85}
-.ask textarea{width:100%;min-height:70px;border:0;border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);resize:vertical}
-.ask .row .chip{border-color:rgba(255,244,232,.45);color:var(--mocha-ink)}
-.ask .btn{background:var(--surface);color:var(--ink)}
-.answer{white-space:pre-wrap;background:var(--surface);color:var(--ink);border-radius:12px;padding:12px;margin-top:10px;font-size:15px}
-.msg{background:var(--rev-bg);border-left:4px solid var(--rev-line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
-.acct{border:0;width:36px;height:36px;border-radius:50%;background:var(--mocha);color:var(--mocha-ink);font-weight:700;font-family:Oswald,sans-serif;font-size:17px;flex:none;align-self:center}
-.auth{max-width:420px;margin:40px auto 0;background:var(--surface);border-radius:22px;padding:24px 20px}
-.auth h2{font-size:28px;margin-bottom:6px}
-.auth p{color:var(--muted);margin:6px 0 14px}
-.auth .inp{font-size:17px}
-.code{letter-spacing:.4em;text-align:center;font-family:Oswald,sans-serif;font-size:26px!important}
-.linkbtn{background:none;border:0;color:var(--mocha);font-weight:700;text-decoration:underline;padding:8px 0}
-.prodcard{background:var(--surface);border-radius:16px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px}
-.prodcard b{display:block}
-.prodcard small{color:var(--muted)}
-.adm-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.adm-row small{color:var(--muted);display:block}
-.status{font-size:12px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--surface2)}
-.status.ativo{background:#DCEFD9;color:#2F5E31}
-@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
+/* app showcase */
+.app{background:var(--ink);color:var(--cream)}
+.app .eyebrow{color:var(--gold)}
+.app h2 em{color:var(--gold)}
+.app .head p{color:rgba(244,237,228,.75)}
+.app-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.phone{width:300px;max-width:100%;margin:0 auto;border-radius:44px;padding:12px;background:#120c09;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 1.5px #3b2c24}
+.screen{border-radius:34px;overflow:hidden;background:#FBDCB9;color:#2B1A14;height:600px;display:flex;flex-direction:column}
+.screen .top{padding:22px 18px 10px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #E9BD92}
+.screen .top .s{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;color:#6F4A45;line-height:.8}
+.screen .top b{font-family:"Cormorant Garamond",serif;font-size:19px}
+.screen .chips{display:flex;gap:6px;padding:12px 14px 4px;overflow:hidden}
+.screen .chips span{flex:none;font-size:11px;font-weight:600;border:1.5px solid #E9BD92;border-radius:999px;padding:4px 10px}
+.screen .chips span.on{background:#6F4A45;border-color:#6F4A45;color:#FFF4E8}
+.screen .cards{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px 12px;overflow:hidden;flex:1;align-content:start}
+.screen .card{background:#FFF4E8;border-radius:14px;overflow:hidden}
+.screen .card img{aspect-ratio:300/300;object-fit:cover;width:100%}
+.screen .card div{padding:6px 9px 8px;font-size:12px;font-weight:600}
+.screen .card small{display:block;font-weight:400;color:#75574A;font-size:10px}
+.screen .tabs{display:grid;grid-template-columns:repeat(5,1fr);background:#FFF4E8;border-top:1px solid #E9BD92;font-size:9px;font-weight:600;text-align:center;color:#75574A;padding:10px 0 16px}
+.screen .tabs span:first-child{color:#6F4A45}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:28px 34px}
+.feat h3{font-size:26px;margin-bottom:6px;color:var(--cream)}
+.feat p{font-size:15.5px;color:rgba(244,237,228,.72)}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:rgba(185,138,85,.16);display:grid;place-items:center;margin-bottom:14px;color:var(--gold)}
+@media(max-width:900px){.app-grid{grid-template-columns:1fr}.feats{grid-template-columns:1fr}}
+
+/* colors strip */
+.colors .strip{display:flex;gap:14px;overflow-x:auto;padding:4px 22px 18px;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:1160px;margin:0 auto}
+.colors .strip::-webkit-scrollbar{display:none}
+.swatch{flex:none;width:180px;scroll-snap-align:start}
+.swatch .img{border-radius:120px 120px 18px 18px;overflow:hidden;aspect-ratio:5/6;background:var(--sand)}
+.swatch .img img{width:100%;height:100%;object-fit:cover}
+.swatch b{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;margin-top:12px;line-height:1.1}
+.swatch span{font-size:13px;color:var(--muted)}
+.colors .more{margin-top:22px;color:var(--ink-2);font-size:15px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.about .photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:745/820;background:var(--taupe)}
+.about .photo img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--ink-2);margin-top:18px}
+.creds{display:grid;gap:14px;margin-top:30px}
+.cred{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.cred b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;display:block;line-height:1.1}
+.cred span{font-size:15px;color:var(--muted)}
+.cred .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:8px;flex:none}
+@media(max-width:900px){.about .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* gallery */
+.gallery{padding-top:0}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--sand)}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figure:nth-child(2),.gal figure:nth-child(4){margin-top:40px}
+@media(max-width:800px){.gal{grid-template-columns:1fr 1fr}.gal figure:nth-child(4){margin-top:0}.gal figure:nth-child(3){margin-top:-40px}}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;display:flex;flex-direction:column}
+.quote .stars{color:var(--gold);letter-spacing:3px;font-size:14px}
+.quote p{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.25;margin:14px 0 22px;flex:1}
+.quote .who{font-size:14px;color:var(--muted)}
+.quote .who b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* offer */
+.offer{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.plan{border-radius:28px;padding:40px 36px;border:1px solid var(--line);background:var(--cream);display:flex;flex-direction:column}
+.plan.main{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.plan .tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--caramel)}
+.plan.main .tag{color:var(--gold)}
+.plan h3{font-size:42px;margin:10px 0 6px}
+.plan .desc{font-size:16px;color:var(--ink-2)}
+.plan.main .desc{color:rgba(244,237,228,.72)}
+.price{display:flex;align-items:baseline;gap:12px;margin:26px 0 4px}
+.price s{color:var(--muted);font-size:18px}
+.plan.main .price s{color:rgba(244,237,228,.5)}
+.price b{font-family:"Cormorant Garamond",serif;font-size:72px;line-height:.9;font-weight:600}
+.price small{font-size:15px}
+.plan .sub{font-size:14px;color:var(--muted)}
+.plan.main .sub{color:rgba(244,237,228,.6)}
+.plan ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:11px;flex:1}
+.plan li{display:flex;gap:12px;font-size:16px}
+.plan li::before{content:"";width:18px;height:18px;flex:none;margin-top:4px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%232A1D17' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan.main .btn-ink{background:var(--cream);color:var(--ink)}
+.plan.main .btn-ink:hover{background:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;color:var(--muted)}
+.plan.main .trust{color:rgba(244,237,228,.6)}
+@media(max-width:860px){.plans{grid-template-columns:1fr}.plan{padding:32px 24px}}
+
+/* guarantee */
+.guar .wrap{display:flex;gap:40px;align-items:center;max-width:900px}
+.seal{flex:none;width:150px;height:150px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;text-align:center;font-family:"Cormorant Garamond",serif;position:relative}
+.seal b{font-size:64px;line-height:.8;display:block}
+.seal span{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-family:Outfit,sans-serif;font-weight:600}
+.guar p{color:var(--ink-2);margin-top:12px}
+@media(max-width:700px){.guar .wrap{flex-direction:column;text-align:center}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1.2}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:Outfit,sans-serif;font-weight:300;font-size:30px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--ink-2);max-width:680px}
+
+/* final */
+.final{background:var(--ink);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(42px,6vw,76px)}
+.final h2 em{color:var(--gold)}
+.final p{color:rgba(244,237,228,.72);margin:20px auto 34px;max-width:560px}
+.final .btn-ink{background:var(--cream);color:var(--ink)}
+.final .btn-line{color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(244,237,228,.6)}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+
+footer{padding:40px 0 calc(110px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(min-width:861px){footer{padding-bottom:40px}}
+
+/* sticky mobile cta */
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s ease}
+.sticky.show{transform:none}
+.sticky div{flex:1;font-size:14px;line-height:1.25}
+.sticky div b{font-family:"Cormorant Garamond",serif;font-size:20px;display:block}
+.sticky .btn{background:var(--cream);color:var(--ink);padding:13px 20px;font-size:15px}
+@media(max-width:860px){.sticky{display:flex}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,13,10,.6);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:var(--paper);border-radius:28px;width:100%;max-width:460px;padding:32px 26px calc(26px + env(safe-area-inset-bottom,0px));position:relative;animation:up .28s ease}
+@media(min-width:600px){.modal{align-items:center}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:34px;margin:6px 0 6px}
+.sheet .sub{color:var(--ink-2);font-size:15px;margin-bottom:22px}
+.sheet label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
+.sheet input{width:100%;padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:16px Outfit,sans-serif;color:var(--ink)}
+.sheet input:focus{outline:none;border-color:var(--caramel)}
+.sheet input.err{border-color:#B4553E}
+.sheet .btn{width:100%;margin-top:22px}
+.sheet .fine{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+.close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--sand);font-size:22px;cursor:pointer;color:var(--ink)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <span class="script" aria-hidden="true">Guia</span>
-    <div class="brand"><h1>de Lavatório</h1><small>Mais segurança na hora de tonalizar</small></div>
-    <span class="year">APP</span>
-    <button class="acct" id="acctbtn" data-act="conta" aria-label="Minha conta" hidden></button>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo">Thays <span>Fernandes</span></a>
+    <nav aria-label="Seções">
+      <a href="#app">O app</a>
+      <a href="#cores">Receitas</a>
+      <a href="#thays">Quem é a Thays</a>
+      <a href="#oferta">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-line aluna" href="/app/">Área da aluna</a>
   </div>
 </header>
-<main class="wrap" id="app"></main>
-<div id="sheet"></div>
-<button class="timerbar" id="timerbar" hidden data-act="tab" data-v="timer"></button>
-<nav class="nav" aria-label="Seções">
-  <div class="nav-in" id="nav"></div>
-</nav>
+
+<main id="topo">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Guia de Lavatório · Edição 2027</span>
+        <h1>A cor certa,<br><em>de primeira.</em></h1>
+        <p class="lead">25 receitas de tonalização com grama, OX e tempo exatos, direto no seu celular. Você abre na hora do lavatório e tonaliza com segurança, sem chute e sem retrabalho.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="#oferta">Quero o Guia</a>
+          <a class="btn btn-line" href="#app">Ver o que tem dentro</a>
+        </div>
+        <p class="note">A partir de R$ 47 · Acesso imediato · 7 dias de garantia</p>
+      </div>
+      <div class="hero-photo">
+        <div class="frame"><img src="/img/thays-studio.jpg" alt="Thays Fernandes, cabeleireira especialista em mechas" width="741" height="858" fetchpriority="high"></div>
+        <div class="badge b1"><b>+1.000</b>alunas formadas</div>
+        <div class="badge b2"><b>25</b>receitas prontas</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>+1.000</b><span>alunas formadas</span></div>
+      <div class="stat"><b>21,2K</b><span>seguidoras</span></div>
+      <div class="stat"><b>25</b><span>receitas de tonalização</span></div>
+      <div class="stat"><b>7 dias</b><span>de garantia</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">O problema</span>
+        <h2>A mecha linda no salão <em>não pode amarelar</em> em duas semanas.</h2>
+        <p>Quase sempre o erro não está na técnica de mecha. Está no fundo de clareamento que não combinou com o tonalizante, ou na grama que foi no olho.</p>
+      </div>
+      <div class="pains">
+        <div class="pain reveal"><div class="n">01</div><h3>Fundo errado</h3><p>Tonalizar um fundo 8 com receita de fundo 10 é pedir pra cor sair amarelada ou opaca.</p></div>
+        <div class="pain reveal"><div class="n">02</div><h3>Receita de cabeça</h3><p>Sem a grama e o OX certos, cada cliente sai de um jeito e você não consegue repetir o resultado.</p></div>
+        <div class="pain reveal"><div class="n">03</div><h3>Produto no lixo</h3><p>Errar a cor custa produto, tempo de cadeira e, pior, a confiança da cliente.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="app">
+    <div class="wrap">
+      <div class="app-grid">
+        <div class="phone reveal" aria-hidden="true">
+          <div class="screen">
+            <div class="top"><span class="s">Guia</span><b>de Lavatório</b></div>
+            <div class="chips"><span class="on">Todas</span><span>Loiros</span><span>Iluminados</span><span>Castanhos</span></div>
+            <div class="cards">
+              <div class="card"><img src="/img/cores/ice-cream.jpg" alt=""><div>Ice Cream<small>Fria · fundo 10</small></div></div>
+              <div class="card"><img src="/img/cores/mel.jpg" alt=""><div>Mel<small>Neutra quente · 7/8</small></div></div>
+              <div class="card"><img src="/img/cores/perola.jpg" alt=""><div>Pérola<small>Fria · fundo 10</small></div></div>
+              <div class="card"><img src="/img/cores/caramelo.jpg" alt=""><div>Caramelo<small>Quente · fundo 8</small></div></div>
+              <div class="card"><img src="/img/cores/dourado.jpg" alt=""><div>Dourado<small>Neutra quente · 9</small></div></div>
+              <div class="card"><img src="/img/cores/cobre-dourado.jpg" alt=""><div>Cobre Dourado<small>Quente</small></div></div>
+            </div>
+            <div class="tabs"><span>Cores</span><span>Diagnóstico</span><span>Timer</span><span>Fichas</span><span>Guia</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="head reveal" style="margin-bottom:40px">
+            <span class="eyebrow">O que tem dentro</span>
+            <h2>Não é só um PDF. <em>É um app de lavatório.</em></h2>
+            <p>Feito para usar no celular, com a cliente na cadeira e as mãos ocupadas.</p>
+          </div>
+          <div class="feats">
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11z"/></svg></div><h3>25 receitas exatas</h3><p>Tonalizante e esfumado de raiz com grama, OX e tempo. Loiros, iluminados, castanhos e ruivos.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></div><h3>Gramas pelo volume</h3><p>Escolha curto, médio, longo ou muito volume e o app recalcula toda a receita na hora.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></div><h3>Diagnóstico</h3><p>Informe o fundo natural e até onde clareou: o app mostra quais cores esse cabelo aceita.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></div><h3>Timers de pausa</h3><p>Esfumado de 10 + 10 minutos e tonalizante com alarme. Vários ao mesmo tempo, um por cliente.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Ficha da cliente</h3><p>Guarde o que fez, com fotos de antes e depois, e repita o resultado na próxima visita.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Pergunte ao guia</h3><p>Descreva a situação da cliente e receba a orientação com base nas receitas do guia.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="colors" id="cores">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">As receitas</span>
+        <h2>Do <em>Ice Cream</em> ao Cobre Dourado.</h2>
+        <p>Cada cor vem com o fundo de clareamento certo, a temperatura e a cartela de cores que combina com a cliente.</p>
+      </div>
+    </div>
+    <div class="strip reveal" tabindex="0" aria-label="Algumas das cores do guia">
+      <div class="swatch"><div class="img"><img src="/img/cores/ice-cream.jpg" alt="Ilustração do tom Ice Cream" loading="lazy"></div><b>Ice Cream</b><span>Fria · Verão</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/perola.jpg" alt="Ilustração do tom Pérola" loading="lazy"></div><b>Pérola</b><span>Fria · Verão</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/baunilha.jpg" alt="Ilustração do tom Baunilha" loading="lazy"></div><b>Baunilha</b><span>Neutra fria · Verão suave</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/dourado.jpg" alt="Ilustração do tom Dourado" loading="lazy"></div><b>Dourado</b><span>Neutra quente · Primavera</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/areia.jpg" alt="Ilustração do tom Areia" loading="lazy"></div><b>Areia</b><span>Neutra fria · Primavera suave</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/mel.jpg" alt="Ilustração do tom Mel" loading="lazy"></div><b>Mel</b><span>Neutra quente · Outono suave</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/pessego.jpg" alt="Ilustração do tom Pêssego" loading="lazy"></div><b>Pêssego</b><span>Quente · Primavera quente</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/caramelo.jpg" alt="Ilustração do tom Caramelo" loading="lazy"></div><b>Caramelo</b><span>Quente · Outono quente</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/chocolate.jpg" alt="Ilustração do tom Chocolate" loading="lazy"></div><b>Chocolate</b><span>Neutra quente · Outono escuro</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/brunette-rose.jpg" alt="Ilustração do tom Brunette Rose" loading="lazy"></div><b>Brunette Rose</b><span>Fria · Verão</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/cobre-dourado.jpg" alt="Ilustração do tom Cobre Dourado" loading="lazy"></div><b>Cobre Dourado</b><span>Quente · Outono quente</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/ruivo-natural.jpg" alt="Ilustração do tom Ruivo Natural" loading="lazy"></div><b>Ruivo Natural</b><span>Quente · Outono quente</span></div>
+    </div>
+    <div class="wrap"><p class="more">E mais 13 cores: Loiro Manteiga, Doce de Leite, Avelã, Açúcar Mascavo, Bege Cappuccino, Canela, Dark Chocolate, Cappuccino, Café, Conhaque, Acobreado, Ruivo Dourado e Cobre Natural.</p></div>
+  </section>
+
+  <section class="about" id="thays" style="background:var(--paper);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="photo reveal"><img src="/img/thays-perfil.jpg" alt="Retrato de perfil de Thays Fernandes" loading="lazy" width="745" height="820"></div>
+      <div class="reveal">
+        <span class="eyebrow">Quem é a Thays</span>
+        <h2>Colorimetria de alto nível, <em>explicada simples.</em></h2>
+        <p>Thays Fernandes é cabeleireira, especialista em mechas e análise cromática, com salão próprio em Teresina. Já formou mais de mil alunas e reúne mais de 21 mil seguidoras que acompanham o trabalho dela todos os dias.</p>
+        <p>O Guia de Lavatório nasceu das receitas que ela usa no próprio salão. Agora elas cabem no seu bolso.</p>
+        <div class="creds">
+          <div class="cred"><span class="dot"></span><div><b>Especialista em mechas e análise cromática</b><span>Formação técnica e especializada</span></div></div>
+          <div class="cred"><span class="dot"></span><div><b>Reconhecimento na mídia nacional</b><span>Participações em programas de TV como o Bom Dia</span></div></div>
+          <div class="cred"><span class="dot"></span><div><b>Visagismo e colorimetria avançada</b><span>Método próprio de personalização da cor</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" style="background:var(--paper)">
+    <div class="wrap">
+      <div class="gal">
+        <figure class="reveal"><img src="/img/thays-mechas.jpg" alt="Thays fazendo mechas em uma cliente" loading="lazy"></figure>
+        <figure class="reveal"><img src="/img/thays-cartela.jpg" alt="Thays segurando a cartela de cores" loading="lazy"></figure>
+        <figure class="reveal"><img src="/img/thays-cliente.jpg" alt="Thays com uma cliente no lavatório" loading="lazy"></figure>
+        <figure class="reveal"><img src="/img/thays-alunas.jpg" alt="Thays com alunas no salão" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Resultados reais</span>
+        <h2>O que as alunas <em>dizem.</em></h2>
+      </div>
+      <div class="quotes">
+        <div class="quote reveal"><div class="stars">★★★★★</div><p>“Minha mecha estava amarelando em 2 semanas. Depois do guia, durou mais de 2 meses brilhando.”</p><div class="who"><b>Ana Paula S.</b> · São Paulo, SP</div></div>
+        <div class="quote reveal"><div class="stars">★★★★★</div><p>“Comecei sem saber nada de mechas. Hoje atendo mais de 15 clientes por semana. A Thays explica de um jeito que qualquer pessoa entende.”</p><div class="who"><b>Carla M.</b> · Fortaleza, CE</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="oferta">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Planos</span>
+        <h2>PDF ou <em>app completo.</em></h2>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <span class="tag">Guia em PDF</span>
+          <h3>Para consultar e imprimir</h3>
+          <p class="desc">As receitas do guia em um arquivo para ter no celular ou deixar impresso no salão.</p>
+          <div class="price"><b>R$ 47</b></div>
+          <p class="sub">Pagamento único · acesso vitalício</p>
+          <ul>
+            <li>25 receitas de tonalização com grama, OX e tempo</li>
+            <li>Esfumado de raiz para cada fundo natural (3.0 a 7.0)</li>
+            <li>Tabela de fundos de clareamento do nível 1 ao 10</li>
+            <li>Cartelas de cor: Verão, Inverno, Primavera e Outono</li>
+          </ul>
+          <button class="btn btn-line" data-open="guia" data-oferta="mlj545ga" data-preco="47">Quero o PDF · R$ 47</button>
+          <div class="trust"><span>Acesso imediato</span><span>7 dias de garantia</span></div>
+        </div>
+        <div class="plan main reveal">
+          <span class="tag">Mais escolhido · App + PDF</span>
+          <h3>O app de lavatório</h3>
+          <p class="desc">Tudo do PDF, mais as ferramentas para usar com a cliente na cadeira.</p>
+          <div class="price"><s>R$ 97</s><b>R$ 67</b></div>
+          <p class="sub">Pagamento único · acesso vitalício</p>
+          <ul>
+            <li>Tudo do Guia em PDF</li>
+            <li>Gramas recalculadas pelo volume de cabelo</li>
+            <li>Diagnóstico: quais cores o cabelo aceita</li>
+            <li>Timers de pausa com alarme</li>
+            <li>Fichas de clientes com fotos de antes e depois</li>
+            <li>Assistente “Pergunte ao guia” e novidades sem custo extra</li>
+          </ul>
+          <button class="btn btn-ink" data-open="guia" data-oferta="ethwnz6o" data-preco="67">Quero o App · R$ 67</button>
+          <div class="trust"><span>Acesso imediato</span><span>7 dias de garantia</span><span>Hotmart</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guar">
+    <div class="wrap reveal">
+      <div class="seal"><div><b class="serif">7</b><span>dias</span></div></div>
+      <div>
+        <span class="eyebrow">Garantia incondicional</span>
+        <h2 style="font-size:clamp(34px,4.4vw,52px);margin-top:8px">Teste no seu salão, <em>sem risco.</em></h2>
+        <p>Se por qualquer motivo o guia não for para você, peça o reembolso em até 7 dias pela Hotmart e recebe 100% de volta, sem perguntas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" style="padding-top:0">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Dúvidas</span><h2>Perguntas <em>frequentes.</em></h2></div>
+      <div class="faq">
+        <details><summary>Serve para iniciante?</summary><p>Sim. Cada receita vem com grama, OX e tempo, e o app mostra quais cores o cabelo aceita depois do clareamento. Quem já faz mechas há anos usa para ganhar agilidade e repetir resultados.</p></details>
+        <details><summary>Como recebo o acesso?</summary><p>Na hora, depois da confirmação do pagamento. Você entra em thaysfernandes.com.br/app com o mesmo e-mail da compra e recebe um código de acesso, sem senha. Dá para instalar o app na tela do celular.</p></details>
+        <details><summary>Quais marcas de tonalizante o guia usa?</summary><p>As receitas de tonalizante usam Wella e as de ruivo usam Igora (Schwarzkopf). Com outra marca a numeração muda, então o resultado pode variar.</p></details>
+        <details><summary>Funciona no celular e no computador?</summary><p>Sim. O app funciona em qualquer navegador e foi pensado para o celular, com letras grandes e timers para usar no lavatório. Suas fichas ficam salvas na sua conta.</p></details>
+        <details><summary>Qual a diferença entre o PDF e o app?</summary><p>O PDF traz as receitas e tabelas para consultar ou imprimir. O app traz tudo isso e mais: recalcula as gramas pelo volume de cabelo, mostra as cores possíveis para cada fundo, tem timers e guarda as fichas das suas clientes. Quem compra o app recebe o PDF junto.</p></details>
+        <details><summary>Tem videoaula?</summary><p>Não. O guia é direto ao ponto: receitas e ferramentas de consulta para usar no dia a dia do salão.</p></details>
+        <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Peça o reembolso pela Hotmart e recebe 100% do valor.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap reveal">
+      <span class="eyebrow" style="color:var(--gold)">Guia de Lavatório 2027</span>
+      <h2 style="margin-top:14px">Sua próxima cliente<br><em>merece a cor certa.</em></h2>
+      <p>App + PDF por R$ 67 ou só o PDF por R$ 47. Acesso imediato e 7 dias de garantia.</p>
+      <div class="ctas">
+        <button class="btn btn-ink" data-open="guia" data-oferta="ethwnz6o" data-preco="67">Quero o App · R$ 67</button>
+        <button class="btn btn-line" data-open="guia" data-oferta="mlj545ga" data-preco="47">Só o PDF · R$ 47</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano">2027</span> Thays Fernandes · Salão de Beleza e Estética</span>
+    <nav aria-label="Rodapé">
+      <a href="/app/">Área da aluna</a>
+      <a href="https://instagram.com/thaysfernanndes" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:thayslorita@gmail.com">Contato</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div><b>Guia de Lavatório</b>App R$ 67 · PDF R$ 47</div>
+  <a class="btn" href="#oferta">Ver planos</a>
+</div>
+
+<div class="modal" id="m-guia" role="dialog" aria-modal="true" aria-labelledby="t-guia">
+  <form class="sheet" data-form="guia" novalidate>
+    <button type="button" class="close" data-close aria-label="Fechar">×</button>
+    <span class="eyebrow">Quase lá</span>
+    <h3 id="t-guia">Seus dados para o acesso</h3>
+    <p class="sub" id="g-sub">Use o e-mail que você vai usar no app. Ele já vai preenchido no checkout.</p>
+    <label for="g-nome">Nome completo</label><input id="g-nome" name="nome" autocomplete="name" required>
+    <label for="g-whats">WhatsApp</label><input id="g-whats" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(86) 99999-9999">
+    <label for="g-email">E-mail</label><input id="g-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+    <button class="btn btn-ink" type="submit" id="g-btn">Ir para o pagamento</button>
+    <p class="fine">Pagamento seguro pela Hotmart · 7 dias de garantia</p>
+  </form>
+</div>
 
 <script>
-/* ---------- dados ---------- */
-const VOL={curto:{l:'Curto',m:.7},medio:{l:'Médio',m:1},longo:{l:'Longo',m:1.4},volumoso:{l:'Muito volume',m:1.8}};
-const TEMP={'fria':['Fria','#6E8FB0'],'neutra-fria':['Neutra fria','#9AA9B0'],'neutra':['Neutra','#A99A88'],'neutra-quente':['Neutra quente','#C9A06A'],'quente':['Quente','#C2702F']};
-const FAM={loiros:'Loiros',iluminados:'Iluminados',castanhos:'Castanhos',ruivos:'Ruivos'};
-const FUNDOS={10:['Loiro claríssimo','Amarelo pálido','#F3EFA6'],9:['Loiro muito claro','Amarelo','#EEE47F'],8:['Loiro claro','Amarelo escuro','#E5C95A'],7:['Loiro médio','Dourado','#D9A53A'],6:['Loiro escuro','Laranja dourado','#E3862E'],5:['Castanho claro','Laranja','#E26722'],4:['Castanho médio','Vermelho alaranjado','#D03A16'],3:['Castanho escuro','Vermelho escuro alaranjado','#AE1A0E'],2:['Castanho escuríssimo','Castanho avermelhado','#5E140C'],1:['Preto','Castanho escuro avermelhado','#2A0B07']};
-const ESF_BASE={3:[['6.0',3],['4.0',20]],4:[['6.0',5],['4.0',15]],5:[['6.0',10],['4.0',10]],6:[['6.0',15],['4.0',5]],7:[['6.0',20],['7.1',5]]};
+(function(){
+  var CHECKOUT='https://pay.hotmart.com/K97814978W?off=';var oferta='ethwnz6o';
+  var GRUPO='https://chat.whatsapp.com/CajLi7xWHHmCAXA31n5Ygy';
+  var SB='https://wyyihmlohqvnkzdclnfc.supabase.co/rest/v1/leads';
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5eWlobWxvaHF2bmt6ZGNsbmZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjA1MjQsImV4cCI6MjExMTY5NjUyNH0._1W5SQQnkFVtEuYppeNagFO2zlPN488WfSAMBnnGmJU';
+  var utm=(location.search||'').slice(1,500);
+  var last=null;
 
-const esf=(mix,v,g,min=[10,10])=>({k:'esf',t:'Esfumado',sub:'Raiz e pezinho das mechas',it:[...mix,['OX '+v+'V',g]],min});
-const cor=(mix,v,g,min=[10,10])=>({k:'cor',t:'Tonalizante',sub:'Comprimento e pontas',it:[...mix,['OX '+v+'V',g]],min});
-const sugOX=s=>{s.it[s.it.length-1][3]=true;return s};
-const ruivo=(pre,mix,v)=>({
-  natural:[
-    {k:'r1',t:'Etapa 1',sub:'Pré-pigmentação, a 3 dedos da raiz',it:[[pre,50],['OX 30V',null,'g']],min:[30]},
-    {k:'r2',t:'Etapa 2',sub:'Coloração',it:[...mix,['OX '+v+'V',60,'ml']],min:[40]}],
-  colorido:[
-    {k:'r1',t:'Etapa 1',sub:'Abertura com pó, a 3 dedos da raiz',it:[['Pó descolorante',20],['OX 10V',40]],min:[30]},
-    {k:'r2',t:'Etapa 2',sub:'Coloração',it:[...mix,['OX '+v+'V',60,'ml']],min:[40]}]
-});
-const REV_RUIVO='Na etapa 1 do cabelo natural, o original não diz a quantidade de OX 30V. Com 30V a mistura também clareia, então vale confirmar a proporção na bula do fabricante.';
-
-const R=[
- {id:'ice-cream',n:'Ice Cream',fam:'loiros',temp:'fria',cart:['Verão','Verão suave'],fundo:[10],sw:['#7B6A58','#E4DAC6','#F6F1E6'],
-  steps:[esf([['6.0',15],['4.0',10]],10,20,[10,5]),cor([['10',20],['10.36',10]],10,30,[15])]},
- {id:'perola',n:'Pérola',fam:'loiros',temp:'fria',cart:['Verão'],fundo:[10],sw:['#6F6152','#D7CBB4','#F0E8D4'],
-  steps:[esf([['6.0',10],['4.0',10]],10,20),cor([['10',20],['10.69',10]],10,30,[10])]},
- {id:'baunilha',n:'Baunilha',fam:'loiros',temp:'neutra-fria',cart:['Verão suave'],fundo:[9],sw:['#6B5541','#D5BC8C','#EEDDB2'],
-  steps:[esf([['6.0',5],['4.0',15]],10,20),cor([['10',20],['10.38',10],['0.33',10]],10,30)]},
- {id:'manteiga',n:'Loiro Manteiga',fam:'loiros',temp:'neutra-fria',cart:['Verão suave'],fundo:[9],sw:['#8A7458','#CDAE78','#E9D39D'],
-  steps:[sugOX(esf([['6.0',10],['7.1',5]],10,20)),sugOX(cor([['10',20],['0.33',10]],10,30))],
-  alerta:'Confira se o fundo natural da cliente é parecido com o da referência antes de fazer o esfumado.',
-  rev:['O original não informa a quantidade de OX desta receita. O app sugere 30 g na cor e 20 g no esfumado, como nas receitas parecidas.']},
- {id:'dourado',n:'Dourado',fam:'loiros',temp:'neutra-quente',cart:['Primavera'],fundo:[9],sw:['#6A4E35','#C79852','#E3C07C'],
-  steps:[esf([['6.0',5],['4.0',10]],6,20),cor([['9.7',10],['8.05',5],['0.33',5]],10,30)]},
- {id:'areia',n:'Areia',fam:'loiros',temp:'neutra-fria',cart:['Primavera suave','Verão'],fundo:[9],sw:['#4A3626','#B78C5C','#DDBB85'],
-  steps:[esf([['6.0',10],['4.0',15]],10,20),cor([['8.38',10],['9.7',10],['10',10]],10,30)],
-  alerta:'A quantidade de OX acompanha o volume de cabelo: 30 g é para cabelo médio. Ajuste no seletor de volume.'},
- {id:'doce-de-leite',n:'Doce de Leite',fam:'iluminados',temp:'neutra-quente',cart:['Primavera','Outono suave'],fundo:[9],sw:['#3E2B1E','#A8743E','#D7A866'],
-  steps:[esf([['6.0',5],['4.0',10]],5,20),cor([['9.7',10],['8.05',5],['7.35',5]],10,30)],
-  rev:['No original, o título indica fundo 9, mas a faixa de cor mostra fundo 8 (amarelo). Confirme qual vale.']},
- {id:'avela',n:'Avelã',fam:'iluminados',temp:'quente',cart:['Outono'],fundo:[8,7],sw:['#3A281C','#9A6838','#C99358'],
-  steps:[esf([['6.0',5],['4.0',15],['0.33',5]],5,20),cor([['7.35',15],['8.05',10]],10,20)],
-  alerta:'Para chegar nessa cor, o clareamento precisa abrir para um fundo quente.'},
- {id:'acucar-mascavo',n:'Açúcar Mascavo',fam:'iluminados',temp:'quente',cart:['Outono','Primavera quente'],fundo:[7],sw:['#4A3222','#A0683A','#C8925E'],
-  steps:[esf([['6.0',5],['4.0',15]],5,20),cor([['7.3',20],['8.35',10]],10,30)]},
- {id:'pessego',n:'Pêssego',fam:'iluminados',temp:'quente',cart:['Primavera quente'],fundo:[8],sw:['#5A3E2A','#CB894C','#E8B37A'],
-  steps:[esf([['6.0',5],['4.0',15],['0.33',5]],5,20),cor([['10.34',10],['8.35',5],['0.34',5]],5,30)],
-  alerta:'O fundo precisa abrir para tons amarelados e alaranjados.',
-  rev:['O corretor aparece como 0.34 aqui e 0.33 nas outras receitas. Confira o código.']},
- {id:'mel',n:'Mel',fam:'iluminados',temp:'neutra-quente',cart:['Outono suave','Primavera brilhante'],fundo:[7,8],sw:['#3B2A1E','#9C6933','#C99A5A'],
-  steps:[esf([['6.0',5],['4.0',10],['0.33',5]],5,20),cor([['9.43',10],['7.35',5],['8.37',5]],5,30)],
-  alerta:'Para chegar nesse tom, o clareamento precisa abrir para um fundo quente.'},
- {id:'bege-cappuccino',n:'Bege Cappuccino',fam:'iluminados',temp:'neutra-fria',cart:['Inverno','Verão suave'],fundo:[8],sw:['#4B3A2C','#A88A6A','#CDB592'],
-  steps:[esf([['6.0',5],['4.0',15]],6,20),cor([['9.03',15],['8.37',10]],6,30)]},
- {id:'canela',n:'Canela',fam:'castanhos',temp:'neutra-quente',cart:['Outono escuro'],fundo:[6,7],sw:['#2E1E15','#6C3F25','#955A3A'],
-  steps:[esf([['6.0',5],['4.0',15]],6,20),cor([['7.43',10],['7.7',5],['7.35',5]],6,30)]},
- {id:'caramelo',n:'Caramelo',fam:'castanhos',temp:'quente',cart:['Outono quente'],fundo:[8],sw:['#3A2619','#88532F','#B27443'],
-  steps:[esf([['6.0',5],['4.0',15],['0.33',5]],6,20),cor([['7.7',10],['7.43',5],['8.35',5]],5,20)]},
- {id:'chocolate',n:'Chocolate',fam:'castanhos',temp:'neutra-quente',cart:['Outono escuro'],fundo:[7],sw:['#2B1B13','#5C3926','#8A583D'],
-  steps:[esf([['6.0',5],['4.0',15]],6,20),cor([['6.77',10],['7.43',15]],6,30)]},
- {id:'dark-chocolate',n:'Dark Chocolate',fam:'castanhos',temp:'neutra-fria',cart:['Inverno puro'],fundo:[6,7],sw:['#19110D','#36241B','#5E3E2C'],
-  steps:[esf([['6.0',5],['4.0',15]],6,20),cor([['5.77',10],['7.43',10,'g',true]],6,30)],
-  rev:['A quantidade do 7.43 não aparece no original. O app sugere 10 g. Confirme antes de usar.']},
- {id:'cappuccino',n:'Cappuccino',fam:'castanhos',temp:'quente',cart:['Outono escuro'],fundo:[6,7],sw:['#1C1410','#3C291E','#7A4E33'],
-  steps:[esf([['6.0',5],['4.0',10],['0.3',5]],5,20),cor([['7.3',10],['7.35',5],['7.7',5]],5,30)],
-  rev:['No original, o OX do esfumado aparece como “5G”. O app considera 5V, como nas receitas parecidas.']},
- {id:'cafe',n:'Café',fam:'castanhos',temp:'neutra',cart:['Outono escuro','Inverno'],fundo:[6],sw:['#1E1511','#3A281F','#6B4532'],
-  steps:[esf([['4.0',15],['6.0',5]],6,20),cor([['6.77',15],['5.5',5]],6,30)]},
- {id:'conhaque',n:'Conhaque',fam:'castanhos',temp:'quente',cart:['Outono quente'],fundo:[7],sw:['#2A1C14','#683E23','#9A6134'],
-  steps:[esf([['4.0',15],['6.0',5]],6,20),cor([['7.43',10],['7.35',10],['7.7',5]],6,30)]},
- {id:'brunette-rose',n:'Brunette Rose',fam:'castanhos',temp:'fria',cart:['Verão'],fundo:[7,8],sw:['#2E1E1C','#784C50','#B98583'],
-  steps:[esf([['4.0',15],['6.0',5]],6,20),cor([['9.75',15],['8.35',5],['7.7',5],['7.35',5]],6,25)]},
- {id:'cobre-natural',n:'Cobre Natural',fam:'ruivos',temp:'quente',cart:['Outono quente'],fundo:[],sw:['#6A2E18','#A0502C','#C06A3E'],
-  paths:ruivo('9.0',[['Igora 6.77',45],['Igora 6.1',15]],20),rev:[REV_RUIVO]},
- {id:'acobreado',n:'Acobreado',fam:'ruivos',temp:'quente',cart:['Outono quente'],fundo:[],sw:['#7A3216','#B2511F','#CF6C30'],
-  paths:ruivo('10.0',[['Igora 7.77',60]],20),rev:[REV_RUIVO]},
- {id:'cobre-dourado',n:'Cobre Dourado',fam:'ruivos',temp:'quente',cart:['Outono quente','Primavera quente'],fundo:[],sw:['#9A4212','#DB6C1C','#F08F2E'],
-  paths:ruivo('10.0',[['Igora 8.77',60]],20),rev:[REV_RUIVO]},
- {id:'ruivo-dourado',n:'Ruivo Dourado',fam:'ruivos',temp:'quente',cart:['Primavera clara'],fundo:[],sw:['#A45A2E','#D6884F','#E9A66E'],
-  paths:ruivo('10.0',[['Igora 9.77',60]],30),rev:[REV_RUIVO]},
- {id:'ruivo-natural',n:'Ruivo Natural',fam:'ruivos',temp:'quente',cart:['Outono quente'],fundo:[],sw:['#8E4824','#C06D3B','#D88C56'],
-  paths:ruivo('10.0',[['Igora 9.77',45],['Igora 9.1',15]],30),
-  rev:[REV_RUIVO,'Para cabelo com coloração, a fórmula do original estava ambígua. O app usa a mesma do cabelo natural (45 g 9.77 + 15 g 9.1 + 60 ml OX 30V).']}
-];
-const byId=Object.fromEntries(R.map(r=>[r.id,r]));
-
-const SEASONS=[
- {n:'Verão',sub:'Suave, frio e claro',pele:'Pele rosada',base:'Fundo natural mais claro, como 4.0, 5.0 e 6.0',txt:'Loiros e castanhos acinzentados, perolados e bege. Evite dourados intensos.',bar:['#E8DCC8','#C8B08E','#7D6352','#5A4436','#3A2B22']},
- {n:'Inverno',sub:'Brilhante, frio e escuro',pele:'Pele rosada',base:'Fundo natural bem escuro, como 2.0 e 3.0',txt:'Castanhos profundos e frios, chocolate escuro, contrastes fortes.',bar:['#C9A99A','#8A6556','#5B3B35','#3A2522','#1A1212']},
- {n:'Primavera',sub:'Brilhante, quente e clara',pele:'Pele dourada',base:'Combina com loiros claros e quentes',txt:'Loiros quentes puxados para manteiga, dourado e mel, ruivos claros e acobreados, castanhos claros com luzes quentes.',bar:['#E9CB8E','#D3A762','#C27A3E','#9C5A2E','#5E3A22']},
- {n:'Outono',sub:'Suave, puro e escuro',pele:'Pele dourada',base:'Cores escuras com fundo quente (dourado ou acobreado)',txt:'Tons de numeração 3, 6 ou 7 com reflexo dourado ou acobreado: caramelo, canela, conhaque, cobre.',bar:['#C9A06A','#A9662F','#8A4A26','#6A3A22','#3E2618']}
-];
-
-/* ---------- estado ---------- */
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const st={tab:'cores',q:'',fam:'todas',temp:'todas',fundo:'todos',onlyFav:false,
-  vol:LS.get('gl27-vol','medio'),favs:LS.get('gl27-favs',[]),open:null,path:'natural',esfBase:'receita',
-  diag:{nat:'',at:'',pele:'',temp:'todas'},fichas:LS.get('gl27-fichas',[]),timers:LS.get('gl27-timers',[]),
-  draft:{},refs:{},canEdit:false,refUp:null,ask:'',answer:'',asking:false,cloud:'local',dictating:false,uploading:null,msg:''};
-
-/* ---------- conta e nuvem (Supabase) ---------- */
-const SUPABASE_URL='https://wyyihmlohqvnkzdclnfc.supabase.co';
-const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5eWlobWxvaHF2bmt6ZGNsbmZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjA1MjQsImV4cCI6MjExMTY5NjUyNH0._1W5SQQnkFVtEuYppeNagFO2zlPN488WfSAMBnnGmJU';
-const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
-const cloud={user:null,produtos:[],config:{},refs:null,perfil:null,fichas:null,assets:null,dict:null,sample:null,downloads:null};
-Object.assign(st,{auth:'iniciando',authMsg:'',loginEmail:'',conta:false,admin:{lista:null,q:'',msg:''}});
-let prefTimer=null,installEvt=null;
-const isAssetId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+$/.test(x);
-const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-const signed={},toSign=new Set();let signTimer=null;
-function fotoUrl(p){if(signed[p])return signed[p];toSign.add(p);clearTimeout(signTimer);signTimer=setTimeout(signPending,60);return BLANK}
-async function signPending(){
-  const paths=[...toSign].filter(p=>!signed[p]);toSign.clear();if(!paths.length||!sb)return;
-  const {data}=await sb.storage.from('fichas').createSignedUrls(paths,3600*6);
-  (data||[]).forEach(x=>{if(x.signedUrl)signed[x.path]=x.signedUrl});
-  render();
-}
-const refUrl=p=>sb?sb.storage.from('referencias').getPublicUrl(p).data.publicUrl:BLANK;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
-
-function savePrefs(){
-  LS.set('gl27-favs',st.favs);LS.set('gl27-vol',st.vol);
-  if(!sb||!cloud.user)return;
-  clearTimeout(prefTimer);
-  prefTimer=setTimeout(()=>{sb.from('perfis').upsert({user_id:cloud.user.id,favs:st.favs,vol:st.vol,atualizado_em:new Date().toISOString()}).then(()=>{})},700);
-}
-function makeDict(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
-  let rec=null,onF=()=>{},onS=()=>{};
-  return{onFinal(f){onF=f},onState(f){onS=f},
-    start(){return new Promise((res,rej)=>{try{
-      rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=false;
-      rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)onF({text:e.results[i][0].transcript.trim()})};
-      rec.onend=()=>{rec=null;onS({state:'idle'})};
-      rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){const er=new Error('negado');er.code='not_granted';rej(er)}};
-      rec.start();onS({state:'listening'});res();
-    }catch(e){e.code='unavailable';rej(e)}})},
-    stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}};
-}
-const toRow=f=>({id:f.id,nome:f.nome,data:f.data,cor:f.cor,nat:f.nat?+f.nat:null,at:f.at?+f.at:null,vol:f.vol,obs:f.obs||null,fotos:(f.fotos||[]).map(p=>({id:p.id,tipo:p.tipo}))});
-const fromRow=r=>({...r,nat:r.nat==null?'':String(r.nat),at:r.at==null?'':String(r.at),obs:r.obs||'',criado:Date.parse(r.criado_em)});
-
-async function initApp(){
-  if(!sb){st.auth='erro';render();return}
-  sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT')location.replace(location.pathname)});
-  const {data:{session}}=await sb.auth.getSession();
-  if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);
-  if(!session){st.auth='login';render();return}
-  await carregarConta(session.user);
-}
-async function carregarConta(user){
-  cloud.user=user;st.auth='carregando';render();
-  const {data:prods,error}=await sb.rpc('meus_produtos');
-  if(error){st.auth='erro';render();return}
-  cloud.produtos=(prods||[]).map(x=>typeof x==='string'?x:Object.values(x)[0]);
-  const {data:cfg}=await sb.from('config').select('chave,valor');
-  cloud.config=Object.fromEntries((cfg||[]).map(x=>[x.chave,x.valor]));
-  if(!cloud.produtos.includes('guia')){st.auth='semacesso';render();return}
-  st.canEdit=cloud.produtos.includes('admin');
-  cloud.fichas={doc:id=>({
-    set:async f=>{const {error}=await sb.from('fichas').insert(toRow(f));if(error)throw error},
-    delete:async()=>{const {error}=await sb.from('fichas').delete().eq('id',id);if(error)throw error}})};
-  cloud.assets={
-    upload:async blob=>{const path=`${user.id}/${crypto.randomUUID()}.jpg`;const {error}=await sb.storage.from('fichas').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return {id:path}},
-    delete:async path=>{await sb.storage.from('fichas').remove([path])}};
-  cloud.refs=true;cloud.sample=true;cloud.dict=makeDict();
-  cloud.downloads={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
-  if(cloud.dict){
-    cloud.dict.onFinal(({text})=>{const t=st.draft.obs||'';st.draft.obs=(t&&!/\s$/.test(t)?t+' ':t)+text;const el=document.querySelector('#fform [name="obs"]');if(el)el.value=st.draft.obs});
-    cloud.dict.onState(({state})=>{st.dictating=state!=='idle';const b=document.getElementById('micbtn');if(b){b.setAttribute('aria-pressed',String(st.dictating));b.textContent=st.dictating?'■ Parar ditado':'🎙 Ditar'}});
-  }
-  const [pf,fs,rf]=await Promise.all([
-    sb.from('perfis').select('favs,vol').eq('user_id',user.id).maybeSingle(),
-    sb.from('fichas').select('*').order('criado_em',{ascending:true}).limit(2000),
-    sb.from('referencias').select('cor,path')]);
-  if(pf.data){st.favs=(pf.data.favs||[]).filter(x=>byId[x]);if(VOL[pf.data.vol])st.vol=pf.data.vol}else savePrefs();
-  st.fichas=(fs.data||[]).map(fromRow);
-  st.refs=Object.fromEntries((rf.data||[]).map(r=>[r.cor,r.path]).filter(([k,v])=>byId[k]&&isAssetId(v)));
-  st.cloud=fs.error?'local':'nuvem';st.auth='ok';render();
-}
-async function enviarCodigo(email){
-  st.authMsg='';st.loginEmail=email;st.auth='enviando';render();
-  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
-  if(error){st.auth='login';st.authMsg=error.status===429?'Muitos pedidos seguidos. Espere 1 minuto e tente de novo.':'Não foi possível enviar o e-mail. Confira o endereço e tente de novo.';render();return}
-  st.auth='codigo';render();
-}
-async function confirmarCodigo(token){
-  st.authMsg='';
-  const {data,error}=await sb.auth.verifyOtp({email:st.loginEmail,token,type:'email'});
-  if(error||!data.user){st.authMsg='Código inválido ou vencido. Peça um novo.';render();return}
-  await carregarConta(data.user);
-}
-async function shrink(file){
-  try{const bmp=await createImageBitmap(file);const s=Math.min(1,1280/Math.max(bmp.width,bmp.height));
-    const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
-    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.82));
-  }catch(e){return file}
-}
-async function addFoto(file,tipo){
-  if(!cloud.assets||!file)return;
-  st.uploading=tipo;render();
-  try{
-    const r=await cloud.assets.upload(await shrink(file));
-    (st.draft.fotos||[]).filter(p=>p.tipo===tipo).forEach(p=>cloud.assets.delete(p.id).catch(()=>{}));
-    st.draft.fotos=[...(st.draft.fotos||[]).filter(p=>p.tipo!==tipo),{id:r.id,tipo}];
-  }catch(e){st.msg='A foto não foi enviada. Confira a conexão e tente de novo.'}
-  st.uploading=null;render();
-}
-async function setRef(file,cid){
-  if(!st.canEdit||!file)return;
-  st.refUp=cid;render();
-  try{
-    const path=`cores/${cid}-${Date.now()}.jpg`;
-    const {error}=await sb.storage.from('referencias').upload(path,await shrink(file),{contentType:'image/jpeg'});if(error)throw error;
-    const {error:e2}=await sb.from('referencias').upsert({cor:cid,path,atualizado_em:new Date().toISOString()});if(e2)throw e2;
-    const old=st.refs[cid];st.refs={...st.refs,[cid]:path};
-    if(isAssetId(old))sb.storage.from('referencias').remove([old]);
-  }catch(e){alert('A foto não foi enviada. Confira a conexão e tente de novo.')}
-  st.refUp=null;render();
-}
-async function rmRef(cid){
-  const old=st.refs[cid];
-  const {error}=await sb.from('referencias').delete().eq('cor',cid);
-  if(!error){const m={...st.refs};delete m[cid];st.refs=m;if(isAssetId(old))sb.storage.from('referencias').remove([old])}
-  render();
-}
-async function exportCSV(){
-  const rows=[['Cliente','Data','Cor','Fundo natural','Clareado até','Volume','Observações']].concat(st.fichas.map(f=>[f.nome,f.data,byId[f.cor]?byId[f.cor].n:'',f.nat||'',f.at||'',VOL[f.vol]?VOL[f.vol].l:'',f.obs||'']));
-  const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
-  try{await cloud.downloads.save({filename:'fichas-clientes.csv',data:csv})}catch(e){}
-}
-function guideContext(){
-  const lines=R.map(r=>{
-    const etapas=r.paths?Object.entries(r.paths).map(([k,ss])=>(k==='natural'?'Cabelo natural: ':'Cabelo com coloração: ')+ss.map(s=>`${s.t} (${s.sub}): ${s.it.map(([p,q,u])=>(q==null?'quantidade conforme bula':q+(u||'g'))+' '+p).join(' + ')}, ${s.min.join('+')} min`).join(' | ')).join(' || ')
-      :r.steps.map(s=>`${s.t} (${s.sub}): ${s.it.map(([p,q,u])=>q+(u||'g')+' '+p).join(' + ')}, ${s.min.join('+')} min`).join(' | ');
-    return `- ${r.n}: temperatura ${TEMP[r.temp][0]}; cartelas ${r.cart.join(', ')}; fundo de clareamento ${r.fundo.length?r.fundo.join(' ou '):'não se aplica (coloração)'}. ${etapas}.${r.alerta?' Atenção: '+r.alerta:''}${r.rev?' A confirmar: '+r.rev.join(' '):''}`;
-  }).join('\n');
-  const fundos=Object.entries(FUNDOS).map(([n,f])=>`${n}.0 ${f[0]} → fundo ${f[1]}`).join('; ');
-  const esfs=Object.entries(ESF_BASE).map(([n,m])=>`fundo natural ${n}.0: ${m.map(([p,q])=>q+'g '+p).join(' + ')} + 20g OX 6V`).join('; ');
-  return `RECEITAS (tonalizantes Wella; ruivos com Igora):\n${lines}\n\nFUNDOS DE CLAREAMENTO: ${fundos}\n\nESFUMADO POR FUNDO NATURAL: ${esfs}. Esfumado: aplicar no pezinho das mechas, 10 min, repassar, mais 10 min. Tonalizante: 10 a 20 min.\n\nCARTELAS: ${SEASONS.map(s=>`${s.n} (${s.pele}; ${s.base}; ${s.txt})`).join(' ')}`;
-}
-async function ask(){
-  const q=st.ask.trim();if(!q||!cloud.sample||st.asking)return;
-  st.asking=true;st.answer='';render();
-  try{
-    const {data,error}=await sb.functions.invoke('pergunte-ao-guia',{body:{pergunta:q,contexto:guideContext()}});
-    if(error){
-      let code='';try{code=(await error.context.json()).erro}catch(e){}
-      st.answer=code==='assistente_desativada'?'A assistente ainda não foi ativada. Fale com a Thays.':code==='limite'?'Você chegou ao limite de perguntas de hoje. Amanhã libera de novo.':'A assistente não respondeu agora. Tente de novo em instantes.';
-    }else st.answer=(data&&data.texto)||'Sem resposta. Tente perguntar de outro jeito.';
-  }catch(e){st.answer='A assistente não respondeu agora. Tente de novo em instantes.'}
-  st.asking=false;render();
-}
-
-/* ---------- telas de acesso e conta ---------- */
-function viewAuth(){
-  const m=st.authMsg?`<div class="msg" role="alert">${esc(st.authMsg)}</div>`:'';
-  if(st.auth==='iniciando'||st.auth==='carregando')return `<div class="auth"><h2>Carregando…</h2><p>Abrindo sua área de aluna.</p></div>`;
-  if(st.auth==='erro')return `<div class="auth"><h2>Algo não carregou</h2><p>Confira sua internet e recarregue a página.</p><button class="btn full" onclick="location.reload()">Recarregar</button></div>`;
-  if(st.auth==='login'||st.auth==='enviando')return `<div class="auth"><h2>Área da aluna</h2><p>Entre com o mesmo e-mail que você usou na compra. Enviamos um código de acesso, sem senha.</p>
-    <form id="lform"><input class="inp" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="seu@email.com" value="${esc(st.loginEmail)}" aria-label="E-mail">
-    <button class="btn full" type="submit"${st.auth==='enviando'?' disabled':''}>${st.auth==='enviando'?'Enviando…':'Receber código'}</button></form>${m}
-    <p style="margin-top:16px">Ainda não tem o guia? <a href="https://thaysfernandes.com.br/" style="color:var(--mocha);font-weight:700">Conheça aqui</a></p></div>`;
-  if(st.auth==='codigo')return `<div class="auth"><h2>Confira seu e-mail</h2><p>Mandamos um código de 6 dígitos para <b>${esc(st.loginEmail)}</b>. Você também pode tocar no link do e-mail. Olhe o spam se não aparecer.</p>
-    <form id="cform"><input class="inp code" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000" aria-label="Código"><button class="btn full" type="submit">Entrar</button></form>${m}
-    <button class="linkbtn" data-act="relogin">Usar outro e-mail ou reenviar</button></div>`;
-  if(st.auth==='semacesso'){
-    const c=cloud.config,wa=(c.suporte_whatsapp||'').replace(/\D/g,'');
-    return `<div class="auth"><h2>Não achamos sua compra</h2><p>O e-mail <b>${esc(cloud.user&&cloud.user.email)}</b> não tem acesso ativo ao guia. Use o mesmo e-mail da compra na Hotmart. Se você acabou de comprar, espere alguns minutos e entre de novo.</p>
-      ${c.compra_url?`<a class="btn full" style="display:block;text-align:center;text-decoration:none" href="${esc(c.compra_url)}">Quero o guia</a>`:''}
-      ${wa?`<a class="btn ghost full" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="https://wa.me/${wa}" target="_blank" rel="noopener">Falar com o suporte</a>`:''}
-      <button class="linkbtn" data-act="sair">Entrar com outro e-mail</button></div>`;
-  }
-  return '';
-}
-function viewConta(){
-  const c=cloud.config,u=cloud.user||{},has=p=>cloud.produtos.includes(p);
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
-  let adm='';
-  if(st.canEdit){
-    const L=st.admin.lista,q=st.admin.q.toLowerCase();
-    const rows=L?L.filter(x=>!q||x.email.includes(q)||(x.nome||'').toLowerCase().includes(q)).slice(0,200).map(x=>`<div class="adm-row"><div><b>${esc(x.email)}</b><small>${esc(x.nome||'')} · ${x.produto==='curso'?'Curso':'Guia'} · ${x.origem}</small></div>
-      <div style="display:flex;gap:6px;align-items:center"><span class="status ${x.status}">${esc(x.status)}</span><button class="btn ghost small" data-act="admtoggle" data-v="${x.id}">${x.status==='ativo'?'Bloquear':'Liberar'}</button></div></div>`).join(''):'';
-    adm=`<h2 class="sec">Administração</h2>
-    <div class="step"><div class="step-h"><h3>Liberar acesso</h3><span>Para compras fora da Hotmart</span></div>
-      <form id="aform"><div class="two"><input class="inp" type="email" name="email" placeholder="email da aluna" required><select class="sel" name="produto"><option value="guia">Guia</option><option value="curso">Curso (inclui guia)</option></select></div>
-      <input class="inp" name="nome" placeholder="Nome (opcional)" style="margin-top:8px"><button class="btn full" type="submit">Liberar</button></form>
-      ${st.admin.msg?`<p class="hint">${esc(st.admin.msg)}</p>`:''}</div>
-    <div class="step"><div class="step-h"><h3>Alunas</h3><span>${L?L.filter(x=>x.status==='ativo').length+' com acesso ativo':'carregando…'}</span></div>
-      <input class="inp" data-in="admq" placeholder="Buscar por e-mail ou nome" value="${esc(st.admin.q)}">${rows||(L?'<p class="hint">Nenhuma aluna ainda.</p>':'')}</div>
-    <div class="step"><div class="step-h"><h3>Links da área</h3></div>
-      <form id="cfgform">
-      <p class="label">Link das aulas do curso</p><input class="inp" name="curso_url" value="${esc(c.curso_url||'')}" placeholder="https://...">
-      <p class="label">Link de compra do guia</p><input class="inp" name="compra_url" value="${esc(c.compra_url||'')}">
-      <p class="label">WhatsApp do suporte (só números, com DDD)</p><input class="inp" name="suporte_whatsapp" value="${esc(c.suporte_whatsapp||'')}" inputmode="numeric" placeholder="5586999999999">
-      <button class="btn full" type="submit">Salvar links</button></form></div>
-    <p class="hint">Fotos de referência: abra uma cor e toque em “📷 Usar foto real”.</p>`;
-  }
-  return `<div class="sheet" role="dialog" aria-modal="true" aria-label="Minha conta">
-   <div class="sheet-h"><button class="iconbtn" data-act="fecharconta" aria-label="Voltar">‹</button><h2>Minha conta</h2></div>
-   <div class="wrap" style="padding-bottom:40px">
-    <p style="color:var(--muted);margin-top:14px">${esc(u.email||'')}</p>
-    <h2 class="sec" style="margin-top:10px">Meus produtos</h2>
-    <div class="prodcard"><span style="font-size:26px">📖</span><div><b>Guia de Lavatório APP</b><small>Acesso ativo · este app</small></div></div>
-    ${has('curso')?`<div class="prodcard"><span style="font-size:26px">🔥</span><div style="flex:1"><b>Curso Viver de Mechas</b><small>${c.curso_url?'Aulas, módulos e certificado':'As aulas aparecem aqui assim que forem liberadas'}</small></div>${c.curso_url?`<a class="btn small" style="text-decoration:none" href="${esc(c.curso_url)}" target="_blank" rel="noopener">Abrir</a>`:''}</div>`
-      :`<div class="prodcard"><span style="font-size:26px">🔥</span><div style="flex:1"><b>Curso Viver de Mechas</b><small>Da técnica ao negócio, com o guia incluído</small></div><a class="btn ghost small" style="text-decoration:none" href="https://thaysfernandes.com.br/" target="_blank" rel="noopener">Conhecer</a></div>`}
-    ${standalone?'':`<h2 class="sec">Instalar no celular</h2><div class="step">${installEvt?'<button class="btn full" data-act="instalar">Instalar o app</button>':ios?'<p style="margin:0">No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>':'<p style="margin:0">No menu do navegador, toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>'}</div>`}
-    ${adm}
-    <button class="btn ghost full" style="margin-top:24px" data-act="sair">Sair da conta</button>
-   </div></div>`;
-}
-async function carregarAdmin(){
-  const {data}=await sb.from('acessos').select('*').order('atualizado_em',{ascending:false}).limit(2000);
-  st.admin.lista=data||[];render();
-}
-/* ---------- utilidades ---------- */
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grad=(sw,dir='180deg')=>`linear-gradient(${dir},${sw[0]} 0%,${sw[0]} 12%,${sw[1]} 45%,${sw[2]} 100%)`;
-const qty=(q,u='g')=>{if(q==null)return 'ver bula';const v=Math.max(.5,Math.round(q*VOL[st.vol].m*2)/2);return v.toLocaleString('pt-BR')+' '+u};
-const fundoTxt=f=>f.length?f.map(x=>x.toFixed(1)).join(' ou '):'—';
-const mmss=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const tempoTxt=min=>min.length>1?`${min[0]} min, conferir e repassar, mais ${min[1]} min`:`${min[0]} min`;
-const icons={
- cores:'<path d="M12 3c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
- diag:'<circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
- timer:'<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M10 2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
- fichas:'<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
- guia:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z M4 21V5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
-};
-const TABS=[['cores','Cores'],['diag','Diagnóstico'],['timer','Timer'],['fichas','Fichas'],['guia','Guia']];
-
-/* ---------- áudio, vibração, tela acesa ---------- */
-let actx=null,wake=null;
-function unlockAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
-function alarm(){try{if(actx){[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,actx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t+.25);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
-async function keepAwake(on){try{if(on&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}else if(!on&&wake){await wake.release();wake=null}}catch(e){}}
-
-/* ---------- telas ---------- */
-function stepsOf(r){
-  if(r.paths)return r.paths[st.path];
-  return r.steps.map(s=>{
-    if(s.k==='esf'&&st.esfBase!=='receita'){
-      return {...s,sub:'Raiz, pelo fundo natural '+st.esfBase+'.0',it:[...ESF_BASE[st.esfBase],['OX 6V',20]],min:[10,10]};
-    }
-    return s;
+  function open(id){var m=document.getElementById('m-'+id);if(!m)return;last=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){var i=m.querySelector('input');if(i)i.focus()},60)}
+  function close(m){m.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]');if(o){e.preventDefault();if(o.dataset.oferta){oferta=o.dataset.oferta;var pdf=oferta==='mlj545ga';document.getElementById('g-btn').textContent='Ir para o pagamento · R$ '+o.dataset.preco;document.getElementById('g-sub').textContent=pdf?'O PDF chega no seu e-mail logo após a confirmação do pagamento.':'Use o e-mail que você vai usar no app. Ele já vai preenchido no checkout.'}open(o.getAttribute('data-open'));return}
+    var c=e.target.closest('[data-close]');if(c){close(c.closest('.modal'));return}
+    if(e.target.classList&&e.target.classList.contains('modal'))close(e.target);
   });
-}
-function seedRand(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
-function mixHex(hex,to,t){const a=parseInt(hex.slice(1),16),b=parseInt(to.slice(1),16);return '#'+[16,8,0].map(sh=>Math.round(((a>>sh)&255)*(1-t)+((b>>sh)&255)*t).toString(16).padStart(2,'0')).join('')}
-let artN=0;
-const HAIR='M56,78 C56,38 80,22 100,22 C120,22 144,38 144,78 C150,112 160,142 152,172 C146,196 162,212 152,230 Q138,240 126,231 Q113,241 100,231 Q87,241 74,231 Q62,240 48,230 C38,212 54,196 48,172 C40,142 50,112 56,78 Z';
-function hairArt(r,big){
-  const u='h'+(artN++),rnd=seedRand(r.id+(big?'-hero':'')),[root,mid,end]=r.sw,ruivo=r.fam==='ruivos';
-  const wave=(x,y0,a,len)=>{let d=`M${x.toFixed(1)},${y0} C${(x+a).toFixed(1)},${y0+35} ${(x-a).toFixed(1)},${y0+70} ${x.toFixed(1)},${y0+105}`;for(let y=y0+105,k=1;y<250;y+=70,k++)d+=` S${(x+(k%2?a:-a)*1.2).toFixed(1)},${y+35} ${(x+(k%2?a:-a)*.4).toFixed(1)},${y+70}`;return d};
-  let lo='',hi='';
-  const N=big?44:32;
-  for(let i=0;i<N;i++){
-    const x=48+rnd()*104,a=2.5+rnd()*5.5;
-    if(rnd()<.42){lo+=`<path d="${wave(x,24,a)}" stroke="${mixHex(root,'#000000',.2+rnd()*.15)}" stroke-width="${(1.5+rnd()*3).toFixed(1)}" fill="none" opacity="${(.18+rnd()*.22).toFixed(2)}"/>`}
-    else{hi+=`<path d="${wave(x,24,a)}" stroke="${mixHex(end,'#FFFFFF',ruivo?.06+rnd()*.1:.12+rnd()*.22)}" stroke-width="${(2+rnd()*5).toFixed(1)}" fill="none" opacity="${(.45+rnd()*.45).toFixed(2)}"/>`}
-  }
-  return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração do cabelo ${esc(r.n)}" xmlns="http://www.w3.org/2000/svg"><defs>
-  <linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${root}"/><stop offset="${ruivo?.12:.28}" stop-color="${root}"/><stop offset=".62" stop-color="${mid}"/><stop offset="1" stop-color="${end}"/></linearGradient>
-  <linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAE6D0"/><stop offset="1" stop-color="#EDC6A2"/></linearGradient>
-  <linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="${ruivo?.1:.2}" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="${ruivo?.3:.5}" stop-color="#FFFFFF" stop-opacity="1"/></linearGradient>
-  <mask id="${u}m"><rect width="200" height="240" fill="url(#${u}f)"/></mask>
-  <radialGradient id="${u}s" cx=".5" cy=".16" r=".45"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
-  <clipPath id="${u}c"><path d="${HAIR}"/></clipPath></defs>
-  <rect width="200" height="240" fill="url(#${u}b)"/>
-  <path d="M14,240 C22,212 52,196 80,192 L120,192 C148,196 178,212 186,240 Z" fill="#2B2321"/>
-  <path d="${HAIR}" fill="url(#${u}g)"/>
-  <g clip-path="url(#${u}c)">${lo}<g mask="url(#${u}m)">${hi}</g><rect width="200" height="240" fill="url(#${u}s)"/><path d="M100,22 L100,54" stroke="${mixHex(root,'#000000',.4)}" stroke-width="1.6" opacity=".7"/></g></svg>`;
-}
-function paintHairOn(c,r,big){
-  const W=c.width,H=c.height,S=W/200,g=c.getContext('2d');if(!g)return false;
-  const rnd=seedRand(r.id+(big?'B':'S')),[root,mid,end]=r.sw,ruivo=r.fam==='ruivos',dark=r.fam==='castanhos';
-  const P=Math.PI;
-  // fundo de estúdio
-  let bg=g.createRadialGradient(W*.5,H*.3,W*.05,W*.5,H*.45,W*.95);bg.addColorStop(0,'#F6E6D6');bg.addColorStop(.6,'#E3C6AC');bg.addColorStop(1,'#B89379');
-  g.fillStyle=bg;g.fillRect(0,0,W,H);
-  // costas/blusa
-  let bd=g.createLinearGradient(0,185*S,0,H);bd.addColorStop(0,'#2A2321');bd.addColorStop(1,'#141011');
-  g.fillStyle=bd;g.beginPath();g.moveTo(4*S,H);g.bezierCurveTo(14*S,214*S,46*S,192*S,78*S,188*S);g.lineTo(122*S,188*S);g.bezierCurveTo(154*S,192*S,186*S,214*S,196*S,H);g.closePath();g.fill();
-  const cx=100*S,top=18*S,R=43*S,bottom=234*S;
-  const half=y=>{if(y<=top)return 0;if(y<top+R){const d=(top+R-y)/R;return R*Math.sqrt(Math.max(0,1-d*d))}const t=Math.min(1,(y-top-R)/(140*S));return R+15*S*Math.sin(t*P*.5)-3*S*Math.max(0,t-.8)*5};
-  const yn=y=>(y-top)/(bottom-top);
-  const kf=(ruivo?.042:.05)/S;
-  const amp=y=>{const t=yn(y);return (dark?7:9)*S*Math.min(1,Math.max(0,(t-.2)/.35))};
-  const X=(xn,y,ph,a)=>cx+xn*half(y)+amp(y)*a*Math.sin(y*kf+ph);
-  // seções de mechas (balayage)
-  const SEC=14,secHi=[],secPh=[];
-  for(let i=0;i<SEC;i++){secHi.push(ruivo?rnd()<.3:rnd()<(dark?.5:.62));secPh.push(i===0?0:secPh[i-1]+(rnd()-.5)*2.2)}
-  // sombra interna (volume)
-  const sil=new (c.Path2DCtor||Path2D)();
-  sil.moveTo(cx,top);
-  for(let y=top;y<=bottom;y+=3*S)sil.lineTo(X(1.04,y,secPh[SEC-1],1),y);
-  for(let y=bottom;y>=top;y-=3*S)sil.lineTo(X(-1.04,y,secPh[0],1),y);
-  sil.closePath();
-  let base=g.createLinearGradient(0,top,0,bottom);
-  base.addColorStop(0,mixHex(root,'#000000',.35));base.addColorStop(.5,mixHex(mid,'#000000',.45));base.addColorStop(.85,mixHex(end,'#000000',.3));base.addColorStop(1,mixHex(end,'#000000',.3)+'00');
-  g.fillStyle=base;g.fill(sil);
-  const N=big?2600:1500,strands=[];
-  for(let i=0;i<N;i++){
-    let xn=rnd()*2-1;xn=Math.sign(xn)*Math.pow(Math.abs(xn),.9)*1.0;
-    const sec=Math.min(SEC-1,Math.floor((xn+1)/2*SEC));
-    const hi=secHi[sec]?rnd()<.78:rnd()<.1, lo=!hi&&rnd()<.4;
-    const ph=secPh[sec]+(rnd()-.5)*.25, a=.85+rnd()*.3;
-    const yEnd=bottom+4*S-Math.pow(Math.abs(xn),2)*16*S-rnd()*16*S;
-    strands.push({xn,ph,a,yEnd,hi,lo});
-  }
-  // desenha do fundo para frente: primeiro escuras, depois claras
-  strands.sort((p,q)=>(p.hi-q.hi)||(q.lo-p.lo));
-  const tone=(h,amt)=>mixHex(h,amt<0?'#000000':'#FFFFFF',Math.abs(amt));
-  const path=(s,y0,y1)=>{g.beginPath();let first=true;for(let y=y0;y<=y1;y+=2.5*S){const x=X(s.xn,y,s.ph,s.a);if(first){g.moveTo(x,y);first=false}else g.lineTo(x,y)}};
-  for(const s of strands){
-    const j=(rnd()-.5)*.16;
-    let cm=mid,ce=end;
-    if(s.hi){cm=mixHex(mid,end,.55);ce=tone(end,ruivo?.05+rnd()*.08:.12+rnd()*.2)}
-    if(s.lo){cm=tone(mid,-.25);ce=tone(end,-.3)}
-    const lg=g.createLinearGradient(0,top,0,s.yEnd);
-    const rs=ruivo?.08:(s.hi?.3+rnd()*.12:.22+rnd()*.06);
-    lg.addColorStop(0,tone(root,j-.05));lg.addColorStop(rs,tone(root,j));lg.addColorStop(Math.min(.7,rs+.28),tone(cm,j));
-    const cE=tone(ce,j);lg.addColorStop(.9,cE);lg.addColorStop(1,cE+'00');
-    g.strokeStyle=lg;g.lineWidth=(.35+rnd()*.75)*S;g.globalAlpha=.5+rnd()*.5;
-    path(s,top,s.yEnd);g.stroke();
-  }
-  g.globalAlpha=1;
-  // volume por mecha: luz nas cristas, sombra nos vales
-  g.save();g.clip(sil);
-  for(let i=0;i<SEC;i++){
-    const xl=-1.05+i*2.1/SEC,xr=xl+2.1/SEC,ph=secPh[i];
-    const rib=new (c.Path2DCtor||Path2D)();
-    for(let y=top;y<=bottom;y+=3*S)rib.lineTo(X(xl,y,ph,1),y);
-    for(let y=bottom;y>=top;y-=3*S)rib.lineTo(X(xr,y,ph,1),y);
-    rib.closePath();
-    for(const [sign,col,mode,al] of [[1,'255,255,255','screen',dark?.16:.22],[-1,'0,0,0','multiply',.28]]){
-      const gr=g.createLinearGradient(0,top,0,bottom);
-      for(let k=0;k<=60;k++){const y=top+(bottom-top)*k/60;const t=yn(y);const w=Math.min(1,Math.max(0,(t-.18)/.3));const v=Math.max(0,sign*Math.sin(y*kf+ph));gr.addColorStop(k/60,`rgba(${col},${(al*Math.pow(v,2.2)*w).toFixed(3)})`)}
-      g.globalCompositeOperation=mode;g.fillStyle=gr;g.fill(rib);
-    }
-  }
-  g.restore();g.globalCompositeOperation='source-over';
-  // brilho da coroa
-  g.globalCompositeOperation='screen';
-  const cr=g.createRadialGradient(cx-6*S,top+R*.55,2*S,cx,top+R*.55,R*1.05);
-  cr.addColorStop(0,`rgba(255,255,255,${dark?.16:.22})`);cr.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=cr;g.save();g.clip(sil);g.fillRect(0,0,W,H);g.restore();
-  g.globalCompositeOperation='source-over';
-  // fios soltos
-  for(let i=0;i<(big?18:10);i++){
-    const side=rnd()<.5?-1:1,s={xn:side*(1+rnd()*.03),ph:side*2.4+(rnd()-.5),a:1+rnd()*.4,yEnd:bottom-rnd()*40*S};
-    const y0=top+R*(.6+rnd()*1.5);
-    g.strokeStyle=mixHex(mid,'#FFFFFF',.1);g.globalAlpha=.15+rnd()*.2;g.lineWidth=.3*S;path(s,y0,s.yEnd);g.stroke();
-  }
-  g.globalAlpha=1;
-  // vinheta
-  const vg=g.createRadialGradient(W*.5,H*.45,W*.35,W*.5,H*.5,W*.9);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,10,.28)');
-  g.fillStyle=vg;g.fillRect(0,0,W,H);
-  return true;
-}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.querySelector('.modal.open');if(m)close(m)}});
 
-const artCache={},artQueue=[];let artBusy=false;
-function artSlot(r,big){const k=r.id+(big?':b':':s'),src=artCache[k];
-  if(src==='svg')return hairArt(r,big);
-  if(src)return `<img src="${src}" alt="Ilustração do cabelo ${esc(r.n)}">`;
-  return `<div data-art="${k}" style="width:100%;height:100%;background:${grad(r.sw)}" role="img" aria-label="Carregando ilustração de ${esc(r.n)}"></div>`}
-function swapArt(el,k){const [id,sz]=k.split(':'),r=byId[id];if(!r)return;
-  if(artCache[k]==='svg'){el.outerHTML=hairArt(r,sz==='b');return}
-  const img=new Image();img.alt='Ilustração do cabelo '+r.n;img.src=artCache[k];el.replaceWith(img)}
-function fillArt(){
-  document.querySelectorAll('[data-art]').forEach(el=>{const k=el.dataset.art;if(artCache[k])swapArt(el,k);else if(!artQueue.includes(k))artQueue.push(k)});
-  artQueue.sort((a,b)=>(b.endsWith(':b')?1:0)-(a.endsWith(':b')?1:0));
-  pumpArt();
-}
-function pumpArt(){
-  if(artBusy||!artQueue.length)return;artBusy=true;
-  setTimeout(()=>{
-    const k=artQueue.shift(),[id,sz]=k.split(':'),big=sz==='b';let url=null;
-    try{const c=document.createElement('canvas');c.width=big?600:360;c.height=big?720:432;if(paintHairOn(c,byId[id],big))url=c.toDataURL('image/jpeg',.86)}catch(e){}
-    artCache[k]=url&&url.startsWith('data:image')?url:'svg';
-    document.querySelectorAll(`[data-art="${k}"]`).forEach(el=>swapArt(el,k));
-    artBusy=false;pumpArt();
-  },30);
-}
-const refImg=r=>isAssetId(st.refs[r.id])?`<img src="${refUrl(st.refs[r.id])}" alt="Foto de referência ${esc(r.n)}" loading="lazy">`:'';
-function card(r){
-  const fav=st.favs.includes(r.id);
-  return `<div class="card">
-    <button class="star" data-act="fav" data-v="${r.id}" aria-pressed="${fav}" aria-label="${fav?'Remover dos favoritos':'Favoritar'} ${esc(r.n)}">${fav?'★':'☆'}</button>
-    <button data-act="open" data-v="${r.id}" style="all:unset;cursor:pointer;display:flex;flex-direction:column">
-      <div class="art">${refImg(r)||artSlot(r)}</div>
-      <div class="info"><h3>${r.n}</h3>
-      <div class="meta"><span class="dot" style="background:${TEMP[r.temp][1]}"></span>${TEMP[r.temp][0]}${r.fundo.length?' · fundo '+fundoTxt(r.fundo):' · coloração'}</div></div>
-    </button></div>`;
-}
-function viewCores(){
-  const q=st.q.trim().toLowerCase();
-  const list=R.filter(r=>(st.fam==='todas'||r.fam===st.fam)&&(st.temp==='todas'||r.temp===st.temp)&&(st.fundo==='todos'||r.fundo.includes(+st.fundo))&&(!st.onlyFav||st.favs.includes(r.id))&&(!q||(r.n+' '+r.cart.join(' ')).toLowerCase().includes(q)));
-  const chip=(grp,v,l)=>`<button class="chip" data-act="filter" data-g="${grp}" data-v="${v}" aria-pressed="${st[grp]===v}">${l}</button>`;
-  return `<input class="search" type="search" placeholder="Buscar cor ou cartela" value="${esc(st.q)}" data-in="q" aria-label="Buscar">
-  <div class="row">${chip('fam','todas','Todas')}${Object.entries(FAM).map(([k,l])=>chip('fam',k,l)).join('')}<button class="chip" data-act="onlyfav" aria-pressed="${st.onlyFav}">★ Favoritas</button></div>
-  <div class="row" style="margin-top:6px">${chip('temp','todas','Qualquer tom')}${Object.entries(TEMP).map(([k,v])=>chip('temp',k,v[0])).join('')}</div>
-  <div class="row" style="margin-top:6px">${chip('fundo','todos','Qualquer fundo')}${[10,9,8,7,6].map(f=>chip('fundo',String(f),'Fundo '+f)).join('')}</div>
-  <p class="count">${list.length} ${list.length===1?'cor':'cores'}</p>
-  ${list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty">Nenhuma cor com esses filtros. Toque em “Todas” ou “Qualquer tom” para ampliar.</div>`}`;
-}
-function viewDetail(r){
-  const fav=st.favs.includes(r.id);
-  const steps=stepsOf(r);
-  const volSeg=`<div class="seg" role="group" aria-label="Volume de cabelo">${Object.entries(VOL).map(([k,v])=>`<button data-act="vol" data-v="${k}" aria-pressed="${st.vol===k}">${v.l}</button>`).join('')}</div>`;
-  const pathSeg=r.paths?`<p class="label">Tipo de cabelo</p><div class="seg"><button data-act="path" data-v="natural" aria-pressed="${st.path==='natural'}">Cabelo natural</button><button data-act="path" data-v="colorido" aria-pressed="${st.path==='colorido'}">Com coloração</button></div>`:'';
-  const esfSel=r.paths?'':`<p class="label">Esfumado</p><select class="sel" data-in="esfBase" aria-label="Origem do esfumado"><option value="receita"${st.esfBase==='receita'?' selected':''}>Receita da referência</option>${[3,4,5,6,7].map(b=>`<option value="${b}"${st.esfBase==String(b)?' selected':''}>Pelo fundo natural da cliente: ${b}.0</option>`).join('')}</select>`;
-  const stepHtml=steps.map((s,i)=>`<section class="step">
-    <div class="step-h"><h3>${s.t}</h3><span>${s.sub}</span></div>
-    <table class="mix">${s.it.map(([p,q,u,sug])=>`<tr><td>${esc(p)}${sug?'<span class="sug">sugerido</span>':''}</td><td>${qty(q,u||'g')}</td></tr>`).join('')}</table>
-    <div class="step-f"><span class="tm">⏱ ${tempoTxt(s.min)}</span><button class="btn small" data-act="start" data-i="${i}">Iniciar timer</button></div>
-  </section>`).join('');
-  return `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.n)}">
-   <div class="sheet-h"><button class="iconbtn" data-act="close" aria-label="Voltar">‹</button><h2>${r.n}</h2>
-   <button class="iconbtn" data-act="fav" data-v="${r.id}" aria-pressed="${fav}" aria-label="Favoritar">${fav?'★':'☆'}</button></div>
-   <div class="wrap" style="padding-bottom:40px">
-    <div class="hero"><div class="art">${refImg(r)||artSlot(r,true)}</div><div class="legend"><span class="pill">${refImg(r)?'Foto de referência':'Ilustração da cor'}</span></div></div>
-    ${st.canEdit&&cloud.assets&&cloud.refs?`<div class="refctl"><label class="btn ghost small">${st.refUp===r.id?'Enviando…':'📷 '+(refImg(r)?'Trocar foto':'Usar foto real')}<input type="file" accept="image/*" data-reffoto="${r.id}" hidden></label>${refImg(r)?`<button class="btn ghost small" data-act="rmref" data-v="${r.id}">Voltar para ilustração</button>`:''}<span class="hint">Só a administradora vê este botão. A foto aparece para todas as alunas.</span></div>`:''}
-    <div class="tags"><span class="tag"><span class="dot" style="background:${TEMP[r.temp][1]}"></span>${TEMP[r.temp][0]}</span>${r.cart.map(c=>`<span class="tag">${c}</span>`).join('')}
-    ${r.fundo.map(f=>`<span class="tag"><span class="sw" style="background:${FUNDOS[f][2]}"></span>Fundo ${f}.0 · ${FUNDOS[f][1]}</span>`).join('')}</div>
-    ${r.alerta?`<div class="box alerta"><b>Atenção</b>${r.alerta}</div>`:''}
-    <p class="label">Volume de cabelo da cliente</p>${volSeg}
-    ${pathSeg}${esfSel}
-    ${stepHtml}
-    ${r.rev?`<div class="box rev"><b>Conferir antes de usar</b><ul>${r.rev.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
-    <button class="btn ghost full" data-act="toficha" data-v="${r.id}">Registrar na ficha da cliente</button>
-    <p class="foot">Quantidades ajustadas para cabelo ${VOL[st.vol].l.toLowerCase()} (médio = receita original). Faça sempre teste de mecha.</p>
-   </div></div>`;
-}
-function cartelaSug(nat,pele){
-  if(!nat||!pele)return [];
-  const n=+nat;
-  if(pele==='rosada')return n<=3?['Inverno']:['Verão'];
-  if(pele==='dourada')return n>=6?['Primavera']:['Outono'];
-  return n<=3?['Inverno','Outono']:n>=6?['Verão','Primavera']:['Verão','Outono'];
-}
-function viewDiag(){
-  const d=st.diag;
-  const sel=(k,opts,ph)=>`<select class="sel" data-in="diag.${k}"><option value="">${ph}</option>${opts.map(([v,l])=>`<option value="${v}"${d[k]==v?' selected':''}>${l}</option>`).join('')}</select>`;
-  const natOpts=[1,2,3,4,5,6,7,8,9,10].map(n=>[n,`${n}.0 · ${FUNDOS[n][0]}`]);
-  const atOpts=[10,9,8,7,6].map(n=>[n,`${n}.0 · ${FUNDOS[n][1]}`]);
-  let out='';
-  if(d.at){
-    const at=+d.at,ok=r=>(d.temp==='todas'||r.temp===d.temp);
-    const ideal=R.filter(r=>r.fundo.includes(at)&&ok(r));
-    const perto=R.filter(r=>r.fundo.length&&!r.fundo.includes(at)&&r.fundo.some(f=>Math.abs(f-at)===1)&&ok(r));
-    const sug=cartelaSug(d.nat,d.pele);
-    const res=r=>`<button class="result" data-act="open" data-v="${r.id}"><span class="mini" style="background:${grad(r.sw)}"></span><span><b>${r.n}</b><small>${TEMP[r.temp][0]} · ${r.cart.join(', ')}${sug.some(s=>r.cart.some(c=>c.startsWith(s)))?' · combina com a cartela sugerida':''}</small></span></button>`;
-    out+=`<h2 class="sec">Resultado</h2>`;
-    if(sug.length)out+=`<div class="box alerta"><b>Cartela provável: ${sug.join(' ou ')}</b>Sugestão a partir do fundo natural e do tom de pele. Confirme olhando a cliente com luz natural.</div>`;
-    if(d.nat&&ESF_BASE[d.nat])out+=`<div class="step"><div class="step-h"><h3>Esfumado indicado</h3><span>Fundo natural ${d.nat}.0</span></div><table class="mix">${ESF_BASE[d.nat].map(([p,q])=>`<tr><td>${p}</td><td>${qty(q)}</td></tr>`).join('')}<tr><td>OX 6V</td><td>${qty(20)}</td></tr></table><div class="step-f"><span class="tm">⏱ 10 min, conferir e repassar, mais 10 min</span></div></div>`;
-    else if(d.nat)out+=`<div class="box rev"><b>Sem esfumado de tabela para fundo ${d.nat}.0</b>O guia traz esfumado para fundos de 3.0 a 7.0. Avalie a raiz da cliente antes de escolher.</div>`;
-    out+=`<p class="label">Cores para fundo ${at}.0 (${ideal.length})</p>${ideal.length?ideal.map(res).join(''):'<div class="empty">Nenhuma cor do guia para esse fundo com esse filtro de tom.</div>'}`;
-    if(perto.length)out+=`<p class="label">Possíveis com ajuste de clareamento (um nível de diferença)</p>${perto.map(res).join('')}`;
-  }else out=`<div class="empty">Escolha o fundo de clareamento que a cliente atingiu para ver as cores possíveis.</div>`;
-  const quick=['Cliente com fundo 7 quer Pérola. O que faço?','O tonalizante ficou amarelado. Como corrijo?','Raiz natural 5.0: qual esfumado uso?','Qual cor combina com pele dourada e fundo 8?'];
-  const askBox=cloud.sample?`<section class="ask" aria-label="Pergunte ao guia">
-    <h3>Pergunte ao guia</h3><p>Descreva a situação da cliente. A resposta usa as receitas deste guia.</p>
-    <textarea id="askq" placeholder="Ex.: cliente com raiz 4.0, clareou até 8 e quer algo mais frio">${esc(st.ask)}</textarea>
-    <div class="row" style="margin:8px 0;flex-wrap:wrap">${quick.map(x=>`<button class="chip" data-act="quickask" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-    ${st.asking?`<button class="btn small" disabled>Pensando…</button>`:`<button class="btn small" data-act="ask">Perguntar</button>`}
-    ${st.asking||st.answer?`<div class="answer" id="answer" aria-live="polite">${st.asking&&!st.answer?'Pensando…':''}</div>`:''}
-  </section>`:'';
-  return `${askBox}<h2 class="sec" style="margin-top:18px">Qual cor esse cabelo aceita?</h2>
-  <p style="margin:0;color:var(--muted)">Preencha no lavatório, com o cabelo já clareado.</p>
-  <p class="label">Fundo natural da raiz</p>${sel('nat',natOpts,'Selecione')}
-  <p class="label">Fundo de clareamento atingido</p>${sel('at',atOpts,'Selecione')}
-  <div class="two"><div><p class="label">Tom de pele</p>${sel('pele',[['rosada','Rosada (fria)'],['dourada','Dourada (quente)'],['neutra','Neutra']],'Selecione')}</div>
-  <div><p class="label">Tom desejado</p><select class="sel" data-in="diag.temp"><option value="todas">Qualquer</option>${Object.entries(TEMP).map(([k,v])=>`<option value="${k}"${d.temp===k?' selected':''}>${v[0]}</option>`).join('')}</select></div></div>
-  ${out}`;
-}
-function viewTimer(){
-  const now=Date.now();
-  const t=st.timers.map(x=>{
-    const total=x.stages[x.idx]*60000;
-    const rem=x.state==='run'?x.endAt-now:x.state==='stop'?x.rem:0;
-    const pct=x.state==='fim'||x.state==='pausa'?100:Math.min(100,100-rem/total*100);
-    const status={run:`Etapa ${x.idx+1} de ${x.stages.length}`,stop:'Pausado',pausa:'Hora de conferir e repassar',fim:'Tempo concluído'}[x.state];
-    const actions=x.state==='run'?`<button class="btn ghost small" data-act="tpause" data-v="${x.id}">Pausar</button>`
-      :x.state==='stop'?`<button class="btn small" data-act="tresume" data-v="${x.id}">Continuar</button>`
-      :x.state==='pausa'?`<button class="btn small" data-act="tnext" data-v="${x.id}">Repassei, contar +${x.stages[x.idx+1]} min</button>`:'';
-    return `<div class="timer${x.state==='pausa'||x.state==='fim'?' alarm':''}"><b>${esc(x.label)}</b><div style="color:var(--muted);font-size:14px">${status}</div>
-      <div class="big" data-tid="${x.id}">${x.state==='fim'?'Pronto':x.state==='pausa'?'00:00':mmss(rem)}</div>
-      <div class="prog"><i style="width:${pct}%"></i></div>
-      <div class="step-f">${actions}<button class="btn ghost small" data-act="tdel" data-v="${x.id}">${x.state==='fim'?'Remover':'Cancelar'}</button></div></div>`;
-  }).join('');
-  return `<h2 class="sec" style="margin-top:18px">Timers de pausa</h2>
-  <p style="margin:0;color:var(--muted)">Vários timers ao mesmo tempo, um por cliente ou por etapa. A tela fica acesa enquanto algum estiver rodando.</p>
-  ${t||'<div class="empty">Nenhum timer rodando. Abra uma cor e toque em “Iniciar timer”, ou use um atalho abaixo.</div>'}
-  <p class="label">Atalhos</p>
-  <div class="row" style="flex-wrap:wrap">
-   <button class="chip" data-act="quick" data-v="10,10" data-l="Esfumado">Esfumado 10 + 10</button>
-   <button class="chip" data-act="quick" data-v="10,10" data-l="Tonalizante">Tonalizante 10 a 20</button>
-   <button class="chip" data-act="quick" data-v="30" data-l="Pré-pigmentação">30 min</button>
-   <button class="chip" data-act="quick" data-v="40" data-l="Coloração">40 min</button>
-  </div>`;
-}
-function viewFichas(){
-  const d=st.draft,today=new Date().toISOString().slice(0,10);
-  const o=(v,cur)=>String(v)===String(cur??'')?' selected':'';
-  const opts=R.map(r=>`<option value="${r.id}"${o(r.id,d.cor)}>${r.n}</option>`).join('');
-  const fotosOf=f=>(f.fotos||[]).filter(p=>isAssetId(p.id));
-  const list=st.fichas.slice().reverse().map(f=>{const r=byId[f.cor];const fs=fotosOf(f);return `<div class="ficha"><span class="mini" style="background:${r?grad(r.sw):'var(--line)'}"></span><div class="body"><b>${esc(f.nome)}</b> · ${esc(r?r.n:'—')}
-    <p>${esc(f.data?new Date(f.data+'T12:00').toLocaleDateString('pt-BR'):'')}${f.nat?' · fundo natural '+esc(f.nat)+'.0':''}${f.at?' · clareado até '+esc(f.at)+'.0':''}${VOL[f.vol]?' · '+VOL[f.vol].l:''}</p>
-    ${f.obs?`<p>${esc(f.obs)}</p>`:''}
-    ${fs.length?`<div class="thumbs">${fs.map(p=>`<img src="${fotoUrl(p.id)}" alt="Foto ${esc(p.tipo)} de ${esc(f.nome)}" loading="lazy">`).join('')}</div>`:''}
-    <div class="step-f"><button class="btn ghost small" data-act="refazer" data-v="${esc(f.id)}">Abrir receita</button><button class="btn ghost small" data-act="fdel" data-v="${esc(f.id)}">Apagar</button></div></div></div>`}).join('');
-  const sync={nuvem:'☁️ Sincronizado com sua conta: as fichas aparecem em qualquer aparelho em que você abrir o app.',conectando:'Conectando à sua conta…',lento:'A nuvem está demorando para responder. A lista pode estar desatualizada.',local:'Sem conexão com a nuvem agora. Recarregue a página para sincronizar.'}[st.cloud];
-  const fotos=cloud.assets?`<p class="label">Fotos de antes e depois</p><div class="two">${['antes','depois'].map(t=>{const p=fotosOf(d).find(x=>x.tipo===t);return `<label class="photo">${p?`<span class="ph"><img src="${fotoUrl(p.id)}" alt="Foto ${t}"><button type="button" data-act="rmfoto" data-v="${p.id}" aria-label="Remover foto ${t}">×</button></span>`:`<span class="ph-empty">${st.uploading===t?'Enviando…':'+ Foto '+t}</span>`}<input type="file" accept="image/*" capture="environment" data-foto="${t}" hidden></label>`}).join('')}</div><p class="hint">Peça autorização da cliente antes de fotografar.</p>`:'';
-  const mic=cloud.dict?`<button type="button" class="mic" id="micbtn" data-act="mic" aria-pressed="${st.dictating}">${st.dictating?'■ Parar ditado':'🎙 Ditar'}</button>`:'';
-  return `<h2 class="sec" style="margin-top:18px">Ficha da cliente</h2>
-  <p style="margin:0;color:var(--muted)">Registre o que foi feito para repetir o resultado na próxima visita.</p>
-  <p class="sync">${sync}</p>
-  ${st.msg?`<div class="msg" role="status">${esc(st.msg)}</div>`:''}
-  <form id="fform" novalidate>
-   <p class="label">Nome da cliente</p><input class="inp" name="nome" autocomplete="off" value="${esc(d.nome||'')}">
-   <div class="two"><div><p class="label">Data</p><input class="inp" type="date" name="data" value="${esc(d.data||today)}"></div>
-   <div><p class="label">Cor</p><select class="sel" name="cor"><option value="">Selecione</option>${opts}</select></div></div>
-   <div class="two"><div><p class="label">Fundo natural</p><select class="sel" name="nat"><option value="">—</option>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option${o(n,d.nat)}>${n}</option>`).join('')}</select></div>
-   <div><p class="label">Clareado até</p><select class="sel" name="at"><option value="">—</option>${[10,9,8,7,6,5].map(n=>`<option${o(n,d.at)}>${n}</option>`).join('')}</select></div></div>
-   <p class="label">Volume de cabelo</p><select class="sel" name="vol">${Object.entries(VOL).map(([k,v])=>`<option value="${k}"${o(k,d.vol||st.vol)}>${v.l}</option>`).join('')}</select>
-   ${fotos}
-   <div class="labelrow"><p class="label">Observações e ajustes</p>${mic}</div>
-   <textarea class="inp" name="obs" placeholder="Ex.: deixei 5 min a mais nas pontas; cliente sensível no couro cabeludo">${esc(d.obs||'')}</textarea>
-   <button class="btn full" type="submit"${st.uploading?' disabled':''}>Salvar ficha</button>
-  </form>
-  <div class="labelrow" style="margin-top:26px"><h2 class="sec" style="margin:0">Histórico (${st.fichas.length})</h2>${cloud.downloads&&st.fichas.length?'<button class="btn ghost small" data-act="export">Baixar planilha</button>':''}</div>
-  ${list||'<div class="empty">Nenhuma ficha ainda. A primeira aparece aqui assim que você salvar.</div>'}`;
-}
-function viewGuia(){
-  const revs=R.filter(r=>r.rev).flatMap(r=>r.rev.map(x=>[x===REV_RUIVO?'Ruivos':r.n,x])).filter((v,i,a)=>a.findIndex(y=>y[1]===v[1])===i);
-  return `<h2 class="sec" style="margin-top:18px">Fundos de clareamento</h2>
-  <div class="scroll"><table class="ref"><tr><th>Nível</th><th>Cor natural</th><th>Fundo que aparece</th></tr>
-  ${[10,9,8,7,6,5,4,3,2,1].map(n=>`<tr><td><b>${n}.0</b></td><td>${FUNDOS[n][0]}</td><td><span class="sw" style="background:${FUNDOS[n][2]}"></span>${FUNDOS[n][1]}</td></tr>`).join('')}</table></div>
+  function mask(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>6)return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>2)return '('+v.slice(0,2)+') '+v.slice(2);return v.length?'('+v:''}
+  document.querySelectorAll('input[name="whatsapp"]').forEach(function(i){i.addEventListener('input',function(){i.value=mask(i.value)})});
 
-  <h2 class="sec">Esfumado para cada fundo natural</h2>
-  <div class="scroll"><table class="ref"><tr><th>Fundo</th><th>Mistura</th><th>OX</th></tr>
-  ${[3,4,5,6,7].map(n=>`<tr><td><b>${n}.0</b></td><td>${ESF_BASE[n].map(([p,q])=>q+' g '+p).join(' + ')}</td><td>6V, 20 g</td></tr>`).join('')}</table></div>
-  <div class="box alerta"><b>Tempo de ação</b>Esfumado: aplicar no pezinho das mechas, 10 min, repassar e mais 10 min. Tonalizante: 10 a 20 min, observando a cor.</div>
-
-  <h2 class="sec">Cartelas de cor</h2>
-  ${SEASONS.map(s=>`<div class="season"><h3>${s.n}</h3><div style="color:var(--muted);font-size:14px">${s.sub} · ${s.pele}</div><p>${s.base}. ${s.txt}</p><div class="bar">${s.bar.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
-  <div class="row" style="margin-top:10px;flex-wrap:wrap">${R.filter(r=>r.cart.some(c=>c.startsWith(s.n))).map(r=>`<button class="chip" data-act="open" data-v="${r.id}">${r.n}</button>`).join('')}</div></div>`).join('')}
-
-  <h2 class="sec">Segurança no lavatório</h2>
-  <div class="step"><ol class="safe">
-   <li>Faça a prova de toque (teste de alergia) 48 h antes em clientes novas ou ao trocar de marca.</li>
-   <li>Teste de mecha antes de tonalizar: confirma o fundo atingido e o tempo real de ação.</li>
-   <li>Não aplique em couro cabeludo com feridas, irritação ou descamação.</li>
-   <li>Use luvas e confira a proporção e o tempo na bula de cada fabricante. A bula vale mais que qualquer guia.</li>
-   <li>Anote na ficha tudo que fugiu da receita para repetir o resultado depois.</li>
-  </ol></div>
-
-  <h2 class="sec">Notas de revisão desta edição</h2>
-  <div class="box rev"><b>Pontos do guia original que precisam de confirmação</b><ul>
-   <li>O guia diz que todas as tonalizações são Wella; as receitas de ruivo usam Igora (Schwarzkopf). Vale indicar a marca em cada receita.</li>
-   ${revs.map(([n,x])=>`<li><b style="display:inline">${n}:</b> ${x}</li>`).join('')}
-  </ul></div>
-
-  <p class="foot">© 2024–2027 Thays Fernandes · Salão de Beleza e Estética<br>thaysfernandes.com.br · thayslorita@gmail.com<br>Todos os direitos reservados.</p>`;
-}
-
-/* ---------- render ---------- */
-const app=document.getElementById('app'),sheet=document.getElementById('sheet'),nav=document.getElementById('nav'),bar=document.getElementById('timerbar');
-function render(){
-  nav.innerHTML=TABS.map(([k,l])=>`<button data-act="tab" data-v="${k}"${st.tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg>${l}</button>`).join('');
-  const views={cores:viewCores,diag:viewDiag,timer:viewTimer,fichas:viewFichas,guia:viewGuia};
-  const el0=document.activeElement;let key=null,ss=null,se=null;
-  if(el0&&el0!==document.body){
-    if(el0.dataset&&el0.dataset.in)key=`[data-in="${el0.dataset.in}"]`;
-    else if(el0.id==='askq')key='#askq';
-    else if(el0.form&&el0.form.id==='fform'&&el0.name)key=`#fform [name="${el0.name}"]`;
-    try{ss=el0.selectionStart;se=el0.selectionEnd}catch(e){}
+  function saveLead(data){
+    try{return fetch(SB,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},body:JSON.stringify(data),keepalive:true}).catch(function(){})}
+    catch(e){return Promise.resolve()}
   }
-  const ok=st.auth==='ok';
-  document.querySelector('.nav').hidden=!ok;
-  const ab=document.getElementById('acctbtn');ab.hidden=!(ok||st.auth==='semacesso');ab.textContent=((cloud.user&&cloud.user.email)||'?').charAt(0).toUpperCase();
-  app.innerHTML=ok?views[st.tab]():viewAuth();
-  sheet.innerHTML=ok&&st.open?viewDetail(byId[st.open]):ok&&st.conta?viewConta():'';
-  document.body.style.overflow=(st.open||st.conta)?'hidden':'';
-  const ans=document.getElementById('answer');if(ans&&st.answer)ans.textContent=st.answer;
-  if(key){const el=document.querySelector(key);if(el){el.focus({preventScroll:true});try{if(ss!=null)el.setSelectionRange(ss,se)}catch(e){}}}
-  fillArt();
-  updateBar();
-}
-function updateBar(){
-  const live=st.timers.filter(t=>t.state!=='fim'||true);
-  if(!st.timers.length||st.tab==='timer'||st.open){bar.hidden=true;return}
-  const now=Date.now();
-  const alarmT=st.timers.find(t=>t.state==='pausa'||t.state==='fim');
-  const run=st.timers.filter(t=>t.state==='run').sort((a,b)=>a.endAt-b.endAt)[0];
-  bar.hidden=false;
-  bar.innerHTML=alarmT?`<span>${esc(alarmT.label)}: ${alarmT.state==='fim'?'pronto':'conferir e repassar'}</span><span class="t">⏰</span>`
-    :run?`<span>${st.timers.length} timer${st.timers.length>1?'s':''} · ${esc(run.label)}</span><span class="t">${mmss(run.endAt-now)}</span>`
-    :`<span>${st.timers.length} timer${st.timers.length>1?'s':''} pausado${st.timers.length>1?'s':''}</span>`;
-}
-const save=()=>{LS.set('gl27-timers',st.timers)};
+  document.querySelectorAll('form[data-form]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var nome=f.nome.value.trim(),email=f.email.value.trim().toLowerCase(),wa=f.whatsapp.value.replace(/\D/g,'');
+      f.nome.classList.toggle('err',!nome);
+      var okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);f.email.classList.toggle('err',!okMail);
+      if(!nome||!okMail){(!nome?f.nome:f.email).focus();return}
+      var tipo=f.getAttribute('data-form'),btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Abrindo…';
+      var dest;
+      if(tipo==='guia'){dest=CHECKOUT+oferta+'&buyerName='+encodeURIComponent(nome)+'&buyerEmail='+encodeURIComponent(email)+(wa?'&buyerPhone='+wa:'')}
+      else dest=GRUPO;
+      var p=saveLead({origem:tipo==='guia'?'checkout_guia':'lista_curso',utm:(utm?utm+'&':'')+'oferta='+oferta,nome:nome,email:email,whatsapp:wa||null});
+      var go=function(){location.href=dest};
+      Promise.race([p,new Promise(function(r){setTimeout(r,900)})]).then(go,go);
+    });
+  });
 
-/* ---------- timers ---------- */
-function startTimer(label,stages){
-  unlockAudio();
-  st.timers.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),label,stages,idx:0,state:'run',endAt:Date.now()+stages[0]*60000});
-  save();keepAwake(true);
-}
-setInterval(()=>{
-  const now=Date.now();let changed=false;
-  st.timers.forEach(t=>{if(t.state==='run'&&now>=t.endAt){t.state=t.idx<t.stages.length-1?'pausa':'fim';changed=true;alarm()}});
-  if(changed){save();render()}
-  else{
-    if(st.tab==='timer'&&!st.open)st.timers.forEach(t=>{if(t.state==='run'){const el=app.querySelector(`[data-tid="${t.id}"]`);if(el)el.textContent=mmss(t.endAt-now);}});
-    updateBar();
-  }
-  if(!st.timers.some(t=>t.state==='run'))keepAwake(false);
-},1000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.timers.some(t=>t.state==='run')){wake=null;keepAwake(true)}});
-
-/* ---------- eventos ---------- */
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;
-  const a=b.dataset.act,v=b.dataset.v;
-  if(a==='mic'){
-    e.preventDefault();
-    if(!cloud.dict)return;
-    if(st.dictating)cloud.dict.stop().catch(()=>{});
-    else cloud.dict.start({language:'pt-BR'}).catch(err=>{if(err&&(err.code==='not_granted'||err.code==='unavailable')){cloud.dict=null;render()}});
-    return;
-  }
-  unlockAudio();
-  if(a!=='rmfoto'&&a!=='export')st.msg='';
-  if(a==='tab'){st.tab=v;st.open=null;window.scrollTo(0,0)}
-  else if(a==='filter'){st[b.dataset.g]=v}
-  else if(a==='onlyfav'){st.onlyFav=!st.onlyFav}
-  else if(a==='fav'){st.favs=st.favs.includes(v)?st.favs.filter(x=>x!==v):[...st.favs,v];savePrefs()}
-  else if(a==='open'){st.open=v;st.esfBase='receita';st.path='natural'}
-  else if(a==='close'){st.open=null}
-  else if(a==='vol'){st.vol=v;savePrefs()}
-  else if(a==='path'){st.path=v}
-  else if(a==='start'){const r=byId[st.open],s=stepsOf(r)[+b.dataset.i];startTimer(`${r.n} · ${s.t}`,s.min);b.textContent='Timer iniciado ✓';updateBar();return}
-  else if(a==='quick'){startTimer(b.dataset.l,v.split(',').map(Number))}
-  else if(a==='tpause'){const t=st.timers.find(x=>x.id===v);t.rem=t.endAt-Date.now();t.state='stop';save()}
-  else if(a==='tresume'){const t=st.timers.find(x=>x.id===v);t.endAt=Date.now()+t.rem;t.state='run';save();keepAwake(true)}
-  else if(a==='tnext'){const t=st.timers.find(x=>x.id===v);t.idx++;t.endAt=Date.now()+t.stages[t.idx]*60000;t.state='run';save();keepAwake(true)}
-  else if(a==='tdel'){st.timers=st.timers.filter(x=>x.id!==v);save()}
-  else if(a==='toficha'){st.draft={...st.draft,cor:v,vol:st.vol};st.open=null;st.tab='fichas';window.scrollTo(0,0)}
-  else if(a==='fdel'){
-    if(!confirm('Apagar esta ficha?'))return;
-    const f=st.fichas.find(x=>x.id===v);
-    st.fichas=st.fichas.filter(x=>x.id!==v);
-    if(cloud.fichas)cloud.fichas.doc(v).delete().catch(()=>{st.msg='Não foi possível apagar na nuvem. Tente de novo.';render()});
-    else LS.set('gl27-fichas',st.fichas);
-    if(f&&f.fotos&&cloud.assets)f.fotos.filter(p=>isAssetId(p.id)).forEach(p=>cloud.assets.delete(p.id).catch(()=>{}));
-  }
-  else if(a==='refazer'){const f=st.fichas.find(x=>x.id===v);if(f&&byId[f.cor]){if(VOL[f.vol])st.vol=f.vol;st.open=f.cor;st.esfBase=f.nat&&ESF_BASE[f.nat]?String(f.nat):'receita';st.path='natural'}}
-  else if(a==='rmfoto'){e.preventDefault();st.draft.fotos=(st.draft.fotos||[]).filter(p=>p.id!==v);if(cloud.assets&&isAssetId(v))cloud.assets.delete(v).catch(()=>{})}
-  else if(a==='export'){exportCSV();return}
-  else if(a==='rmref'){rmRef(v);return}
-  else if(a==='ask'){ask();return}
-  else if(a==='quickask'){st.ask=v;ask();return}
-  else if(a==='conta'){st.conta=true;st.open=null;if(st.canEdit&&!st.admin.lista)carregarAdmin()}
-  else if(a==='fecharconta'){st.conta=false}
-  else if(a==='sair'){sb.auth.signOut().finally(()=>location.replace(location.pathname));return}
-  else if(a==='relogin'){st.auth='login';st.authMsg=''}
-  else if(a==='instalar'){if(installEvt){installEvt.prompt();installEvt=null}}
-  else if(a==='admtoggle'){const x=st.admin.lista.find(y=>y.id===v);if(x){const novo=x.status==='ativo'?'cancelado':'ativo';sb.from('acessos').update({status:novo,atualizado_em:new Date().toISOString()}).eq('id',v).then(({error})=>{if(!error)x.status=novo;st.admin.msg=error?'Não foi possível alterar.':'';render()})}return}
-  render();
-});
-document.addEventListener('input',e=>{
-  const t=e.target;
-  if(t.id==='askq'){st.ask=t.value;return}
-  if(t.form&&t.form.id==='fform'&&t.name){st.draft[t.name]=t.value;return}
-  if(t.dataset.in==='q'){st.q=t.value;render()}
-  if(t.dataset.in==='admq'){st.admin.q=t.value;render()}
-});
-document.addEventListener('change',e=>{
-  const t=e.target;
-  if(t.dataset.reffoto){const file=t.files&&t.files[0];t.value='';setRef(file,t.dataset.reffoto);return}
-  if(t.dataset.foto){const file=t.files&&t.files[0];t.value='';addFoto(file,t.dataset.foto);return}
-  if(t.form&&t.form.id==='fform'&&t.name){st.draft[t.name]=t.value;return}
-  const k=t.dataset.in;if(!k)return;
-  if(k==='esfBase')st.esfBase=t.value;
-  else if(k.startsWith('diag.'))st.diag[k.slice(5)]=t.value;
-  else return;
-  render();
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&(st.open||st.conta)){st.open=null;st.conta=false;render()}
-  if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&e.target.id==='askq'){e.preventDefault();ask()}
-});
-document.addEventListener('submit',async e=>{
-  const fid=e.target.id;
-  if(fid==='lform'){e.preventDefault();const em=String(new FormData(e.target).get('email')||'').trim().toLowerCase();if(em)enviarCodigo(em);return}
-  if(fid==='cform'){e.preventDefault();const tk=String(new FormData(e.target).get('token')||'').replace(/\D/g,'');if(tk.length>=6)confirmarCodigo(tk);else{st.authMsg='Digite os números do código.';render()}return}
-  if(fid==='aform'){e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));const em=String(fd.email||'').trim().toLowerCase();if(!em)return;
-    const {error}=await sb.from('acessos').upsert({email:em,nome:fd.nome||null,produto:fd.produto,status:'ativo',origem:'manual',atualizado_em:new Date().toISOString()},{onConflict:'email,produto'});
-    st.admin.msg=error?'Não foi possível liberar: '+error.message:'Acesso liberado para '+em+'. Ela já pode entrar com esse e-mail.';await carregarAdmin();return}
-  if(fid==='cfgform'){e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));
-    const res=await Promise.all(Object.entries(fd).map(([k,v])=>sb.from('config').update({valor:String(v).trim()}).eq('chave',k)));
-    if(!res.some(r=>r.error)){Object.assign(cloud.config,Object.fromEntries(Object.entries(fd).map(([k,v])=>[k,String(v).trim()])));st.admin.msg='Links salvos.'}else st.admin.msg='Não foi possível salvar os links.';render();return}
-  if(fid!=='fform')return;
-  e.preventDefault();
-  const d=st.draft,today=new Date().toISOString().slice(0,10);
-  const f={id:crypto.randomUUID(),nome:String(d.nome||'').trim(),data:d.data||today,cor:d.cor||'',nat:d.nat||'',at:d.at||'',vol:VOL[d.vol]?d.vol:st.vol,obs:String(d.obs||'').trim(),fotos:(d.fotos||[]).filter(p=>isAssetId(p.id)),criado:Date.now()};
-  if(!f.nome||!f.cor){st.msg='Preencha o nome da cliente e a cor para salvar.';render();return}
-  if(st.dictating&&cloud.dict)cloud.dict.stop().catch(()=>{});
-  st.fichas=[...st.fichas,f];st.draft={};
-  if(cloud.fichas){
-    try{await cloud.fichas.doc(f.id).set(f)}
-    catch(err){
-      const local=LS.get('gl27-fichas',[]);local.push(f);LS.set('gl27-fichas',local);
-      st.msg=err&&err.code==='quota_exceeded'?'O espaço na nuvem está cheio. A ficha ficou salva neste aparelho; apague fichas antigas.':'A ficha não subiu para a nuvem e ficou salva neste aparelho. Ela sincroniza na próxima vez que o app abrir.';
-    }
-  }else LS.set('gl27-fichas',st.fichas);
-  render();
-  const h=[...app.querySelectorAll('h2.sec')].pop();if(h)h.scrollIntoView({behavior:'smooth'});
-});
-if(st.timers.some(t=>t.state==='run'))keepAwake(true);
-render();
-initApp();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/app/sw.js').catch(()=>{}));
+  // aparece a barra fixa depois do topo
+  var sticky=document.getElementById('sticky'),hero=document.querySelector('.hero');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){sticky.classList.toggle('show',!en[0].isIntersecting)},{threshold:0}).observe(hero);
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  document.getElementById('ano').textContent=new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
