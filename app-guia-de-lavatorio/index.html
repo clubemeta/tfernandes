@@ -14,6 +14,9 @@
 <meta property="og:image" content="https://thaysfernandes.com.br/img/og-lp.jpg">
 <meta property="og:url" content="https://thaysfernandes.com.br/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-BR" href="https://thaysfernandes.com.br/">
+<link rel="alternate" hreflang="es" href="https://thaysfernandes.com.br/es/">
+<link rel="alternate" hreflang="en" href="https://thaysfernandes.com.br/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -177,6 +180,14 @@ section{padding:110px 0}
 .price{display:flex;align-items:baseline;gap:12px;margin:26px 0 4px}
 .price s{color:var(--muted);font-size:18px}
 .plan.main .price s{color:rgba(244,237,228,.5)}
+.off-tag{display:inline-block;background:var(--gold);color:var(--ink);font:700 12px/1 Outfit,sans-serif;letter-spacing:.06em;border-radius:999px;padding:5px 9px;vertical-align:middle;margin-right:6px}
+.price .off-tag{margin-left:4px;align-self:center}
+.cur-switch{display:none;gap:6px;margin:0 0 24px}
+.cur-switch button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font:600 14px Outfit,sans-serif;cursor:pointer;color:var(--ink)}
+.cur-switch button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.langs{display:flex;gap:4px;font-size:13px;font-weight:600}
+.langs a{text-decoration:none;padding:6px 8px;border-radius:8px;color:var(--muted)}
+.langs a[aria-current]{color:var(--ink);background:var(--sand)}
 .price b{font-family:"Cormorant Garamond",serif;font-size:72px;line-height:.9;font-weight:600}
 .price small{font-size:15px}
 .plan .sub{font-size:14px;color:var(--muted)}
@@ -252,6 +263,12 @@ footer a:hover{color:var(--ink)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<!-- Meta Pixel · Curso Thays Fernandes -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','911772247167130');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=911772247167130&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -265,6 +282,7 @@ footer a:hover{color:var(--ink)}
       <a href="#oferta">Planos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
+    <div class="langs" aria-label="Idioma"><a href="/" aria-current="page" hreflang="pt-BR">PT</a><a href="/es/" hreflang="es">ES</a><a href="/en/" hreflang="en">EN</a></div>
     <a class="btn btn-line aluna" href="/app/">Área da aluna</a>
   </div>
 </header>
@@ -280,7 +298,7 @@ footer a:hover{color:var(--ink)}
           <a class="btn btn-ink" href="#oferta">Quero o Guia</a>
           <a class="btn btn-line" href="#app">Ver o que tem dentro</a>
         </div>
-        <p class="note">A partir de R$ 47 · Acesso imediato · 7 dias de garantia</p>
+        <p class="note"><span class="off-tag">50% OFF</span> A partir de <span data-pr="pdf"></span> · Acesso imediato · 7 dias de garantia</p>
       </div>
       <div class="hero-photo">
         <div class="frame"><img src="/img/thays-studio.jpg" alt="Thays Fernandes, cabeleireira especialista em mechas" width="741" height="858" fetchpriority="high"></div>
@@ -423,28 +441,29 @@ footer a:hover{color:var(--ink)}
         <span class="eyebrow">Planos</span>
         <h2>PDF ou <em>app completo.</em></h2>
       </div>
+      <div class="cur-switch" id="curs" role="group" aria-label="Moeda"></div>
       <div class="plans">
         <div class="plan reveal">
           <span class="tag">Guia em PDF</span>
           <h3>Para consultar e imprimir</h3>
           <p class="desc">As receitas do guia em um arquivo para ter no celular ou deixar impresso no salão.</p>
-          <div class="price"><b>R$ 47</b></div>
-          <p class="sub">Pagamento único · acesso vitalício</p>
+          <div class="price"><s data-pr="pdf-old"></s><b data-pr="pdf"></b><span class="off-tag">-50%</span></div>
+          <p class="sub">50% OFF já aplicado no pagamento · acesso vitalício</p>
           <ul>
             <li>25 receitas de tonalização com grama, OX e tempo</li>
             <li>Esfumado de raiz para cada fundo natural (3.0 a 7.0)</li>
             <li>Tabela de fundos de clareamento do nível 1 ao 10</li>
             <li>Cartelas de cor: Verão, Inverno, Primavera e Outono</li>
           </ul>
-          <button class="btn btn-line" data-open="guia" data-oferta="pdf" data-preco="47">Quero o PDF · R$ 47</button>
+          <button class="btn btn-line" data-open="guia" data-oferta="pdf">Quero o PDF · <span data-pr="pdf"></span></button>
           <div class="trust"><span>Acesso imediato</span><span>7 dias de garantia</span></div>
         </div>
         <div class="plan main reveal">
           <span class="tag">Mais escolhido · App + PDF</span>
           <h3>O app de lavatório</h3>
           <p class="desc">Tudo do PDF, mais as ferramentas para usar com a cliente na cadeira.</p>
-          <div class="price"><s>R$ 97</s><b>R$ 67</b></div>
-          <p class="sub">Pagamento único · acesso vitalício</p>
+          <div class="price"><s data-pr="app-old"></s><b data-pr="app"></b><span class="off-tag">-50%</span></div>
+          <p class="sub">50% OFF já aplicado no pagamento · acesso vitalício</p>
           <ul>
             <li>Tudo do Guia em PDF</li>
             <li>Gramas recalculadas pelo volume de cabelo</li>
@@ -453,7 +472,7 @@ footer a:hover{color:var(--ink)}
             <li>Fichas de clientes com fotos de antes e depois</li>
             <li>Assistente “Pergunte ao guia” e novidades sem custo extra</li>
           </ul>
-          <button class="btn btn-ink" data-open="guia" data-oferta="ethwnz6o" data-preco="67">Quero o App · R$ 67</button>
+          <button class="btn btn-ink" data-open="guia" data-oferta="app">Quero o App · <span data-pr="app"></span></button>
           <div class="trust"><span>Acesso imediato</span><span>7 dias de garantia</span><span>Hotmart</span></div>
         </div>
       </div>
@@ -490,10 +509,10 @@ footer a:hover{color:var(--ink)}
     <div class="wrap reveal">
       <span class="eyebrow" style="color:var(--gold)">Guia de Lavatório 2027</span>
       <h2 style="margin-top:14px">Sua próxima cliente<br><em>merece a cor certa.</em></h2>
-      <p>App + PDF por R$ 67 ou só o PDF por R$ 47. Acesso imediato e 7 dias de garantia.</p>
+      <p>App + PDF por <span data-pr="app"></span> ou só o PDF por <span data-pr="pdf"></span>, com 50% de desconto já aplicado no pagamento. Acesso imediato e 7 dias de garantia.</p>
       <div class="ctas">
-        <button class="btn btn-ink" data-open="guia" data-oferta="ethwnz6o" data-preco="67">Quero o App · R$ 67</button>
-        <button class="btn btn-line" data-open="guia" data-oferta="pdf" data-preco="47">Só o PDF · R$ 47</button>
+        <button class="btn btn-ink" data-open="guia" data-oferta="app">Quero o App · <span data-pr="app"></span></button>
+        <button class="btn btn-line" data-open="guia" data-oferta="pdf">Só o PDF · <span data-pr="pdf"></span></button>
       </div>
     </div>
   </section>
@@ -511,7 +530,7 @@ footer a:hover{color:var(--ink)}
 </footer>
 
 <div class="sticky" id="sticky">
-  <div><b>Guia de Lavatório</b>App R$ 67 · PDF R$ 47</div>
+  <div><b>Guia de Lavatório</b>App <span data-pr="app"></span> · PDF <span data-pr="pdf"></span></div>
   <a class="btn" href="#oferta">Ver planos</a>
 </div>
 
@@ -531,11 +550,27 @@ footer a:hover{color:var(--ink)}
 
 <script>
 (function(){
-  // Links de pagamento: APP = produto 5025376 (libera o app). PDF = produto só PDF (cole o link quando criar).
-  var CHECKOUT_APP='https://pay.hotmart.com/K97814978W?off=ethwnz6o&checkoutMode=10';
-  var CHECKOUT_PDF='https://pay.hotmart.com/F108751236D?off=i9bl4mp6&checkoutMode=10';
-  var oferta='ethwnz6o';
-  if(!CHECKOUT_PDF)document.querySelectorAll('[data-oferta="pdf"]').forEach(function(b){var card=b.closest('.plan');if(card){card.style.display='none';var g=card.parentNode;g.style.gridTemplateColumns='1fr';g.style.maxWidth='560px';g.style.margin='0 auto'}else b.style.display='none'});
+  // ===== CONFIGURAÇÃO DE PREÇOS E LINKS (edite aqui) =====
+  var PAGE={lang:'pt',curs:['BRL'],
+    links:{BRL:{app:'https://pay.hotmart.com/K97814978W?off=ethwnz6o',pdf:'https://pay.hotmart.com/F108751236D?off=i9bl4mp6'},
+           USD:{app:'https://pay.hotmart.com/K97814978W?off=d2d8pn4j',pdf:'https://pay.hotmart.com/F108751236D?off=8blfk3gh'},
+           EUR:{app:'https://pay.hotmart.com/K97814978W?off=oekezwej',pdf:'https://pay.hotmart.com/F108751236D?off=bx3kyc3t'}},
+    prices:{BRL:{app:[134,67],pdf:[94,47]},USD:{app:[58,29],pdf:[38,19]},EUR:{app:[54,27],pdf:[34,17]}},
+    cupom:'DESCONTO50',
+    txt:{pay:'Ir para o pagamento · ',pdfsub:'O PDF chega no seu e-mail logo após a confirmação do pagamento.',appsub:'Use o e-mail que você vai usar no app. Ele já vai preenchido no checkout.'}};
+  // =========================================================
+  var cur=PAGE.curs[0];
+  try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(PAGE.curs.indexOf('EUR')>-1&&/^Europe\//.test(tz))cur='EUR';var sv=localStorage.getItem('tf-cur');if(sv&&PAGE.curs.indexOf(sv)>-1)cur=sv}catch(e){}
+  function fmt(v,c){if(c==='USD')return 'US$ '+v;if(c==='EUR')return PAGE.lang==='en'?'€'+v:v+' €';return 'R$ '+v}
+  function paint(){
+    var P=PAGE.prices[cur];
+    document.querySelectorAll('[data-pr]').forEach(function(el){var k=el.getAttribute('data-pr'),old=/-old$/.test(k),pl=k.replace('-old','');el.textContent=fmt(P[pl][old?0:1],cur)});
+    var cs=document.getElementById('curs');
+    if(PAGE.curs.length>1){cs.style.display='flex';cs.innerHTML=PAGE.curs.map(function(c){return '<button type="button" data-cur="'+c+'" aria-pressed="'+(c===cur)+'">'+{USD:'US$ Dólar',EUR:'€ Euro',BRL:'R$ Real'}[c]+'</button>'}).join('')}
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-cur]');if(b){cur=b.getAttribute('data-cur');try{localStorage.setItem('tf-cur',cur)}catch(x){}paint()}});
+  paint();
+  var oferta='app';
   var GRUPO='https://chat.whatsapp.com/CajLi7xWHHmCAXA31n5Ygy';
   var SB='https://wyyihmlohqvnkzdclnfc.supabase.co/rest/v1/leads';
   var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5eWlobWxvaHF2bmt6ZGNsbmZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjA1MjQsImV4cCI6MjExMTY5NjUyNH0._1W5SQQnkFVtEuYppeNagFO2zlPN488WfSAMBnnGmJU';
@@ -545,14 +580,14 @@ footer a:hover{color:var(--ink)}
   function open(id){var m=document.getElementById('m-'+id);if(!m)return;last=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){var i=m.querySelector('input');if(i)i.focus()},60)}
   function close(m){m.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
   document.addEventListener('click',function(e){
-    var o=e.target.closest('[data-open]');if(o){e.preventDefault();if(o.dataset.oferta){oferta=o.dataset.oferta;var pdf=oferta==='pdf';document.getElementById('g-btn').textContent='Ir para o pagamento · R$ '+o.dataset.preco;document.getElementById('g-sub').textContent=pdf?'O PDF chega no seu e-mail logo após a confirmação do pagamento.':'Use o e-mail que você vai usar no app. Ele já vai preenchido no checkout.'}open(o.getAttribute('data-open'));return}
+    var o=e.target.closest('[data-open]');if(o){e.preventDefault();if(o.dataset.oferta){oferta=o.dataset.oferta;var pdf=oferta==='pdf';document.getElementById('g-btn').textContent=PAGE.txt.pay+fmt(PAGE.prices[cur][oferta][1],cur);document.getElementById('g-sub').textContent=pdf?PAGE.txt.pdfsub:PAGE.txt.appsub}open(o.getAttribute('data-open'));return}
     var c=e.target.closest('[data-close]');if(c){close(c.closest('.modal'));return}
     if(e.target.classList&&e.target.classList.contains('modal'))close(e.target);
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.querySelector('.modal.open');if(m)close(m)}});
 
   function mask(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>6)return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>2)return '('+v.slice(0,2)+') '+v.slice(2);return v.length?'('+v:''}
-  document.querySelectorAll('input[name="whatsapp"]').forEach(function(i){i.addEventListener('input',function(){i.value=mask(i.value)})});
+  if(PAGE.lang==='pt')document.querySelectorAll('input[name="whatsapp"]').forEach(function(i){i.addEventListener('input',function(){i.value=mask(i.value)})});
 
   function saveLead(data){
     try{return fetch(SB,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},body:JSON.stringify(data),keepalive:true}).catch(function(){})}
@@ -567,9 +602,10 @@ footer a:hover{color:var(--ink)}
       if(!nome||!okMail){(!nome?f.nome:f.email).focus();return}
       var tipo=f.getAttribute('data-form'),btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Abrindo…';
       var dest;
-      if(tipo==='guia'){var base=oferta==='pdf'?CHECKOUT_PDF:CHECKOUT_APP;dest=base+(base.indexOf('?')>-1?'&':'?')+'buyerName='+encodeURIComponent(nome)+'&buyerEmail='+encodeURIComponent(email)+(wa?'&buyerPhone='+wa:'')}
+      if(tipo==='guia'){var base=PAGE.links[cur][oferta];var q=['checkoutMode=10','offDiscount='+encodeURIComponent(PAGE.cupom),'name='+encodeURIComponent(nome),'email='+encodeURIComponent(email)];if(wa&&cur==='BRL'&&wa.length>=10){q.push('phoneac='+wa.slice(0,2),'phonenumber='+wa.slice(2))}else if(wa){q.push('phonenumber='+wa)}var sp=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=sp.get(k);if(v)q.push(k+'='+encodeURIComponent(v.slice(0,100)))});var src=sp.get('utm_source'),sck=sp.get('utm_campaign');if(src)q.push('src='+encodeURIComponent(src.slice(0,60)));if(sck)q.push('sck='+encodeURIComponent((sck+(sp.get('utm_content')?'_'+sp.get('utm_content'):'')).slice(0,100)));dest=base+(base.indexOf('?')>-1?'&':'?')+q.join('&')}
       else dest=GRUPO;
-      var p=saveLead({origem:tipo==='guia'?'checkout_guia':'lista_curso',utm:(utm?utm+'&':'')+'oferta='+oferta,nome:nome,email:email,whatsapp:wa||null});
+      try{if(window.fbq){var val=PAGE.prices[cur][oferta][1];fbq('track','Lead',{content_name:oferta,value:val,currency:cur});fbq('track','InitiateCheckout',{content_ids:[oferta],content_type:'product',value:val,currency:cur,num_items:1})}}catch(x){}
+      var p=saveLead({origem:tipo==='guia'?'checkout_guia':'lista_curso',utm:((utm?utm+'&':'')+'oferta='+oferta+'&moeda='+cur+'&lang='+PAGE.lang).slice(0,500),nome:nome,email:email,whatsapp:wa||null});
       var go=function(){location.href=dest};
       Promise.race([p,new Promise(function(r){setTimeout(r,900)})]).then(go,go);
     });
@@ -583,6 +619,8 @@ footer a:hover{color:var(--ink)}
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   }else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
   document.getElementById('ano').textContent=new Date().getFullYear();
+  var off=document.getElementById('oferta'),vc=false;
+  if(off&&'IntersectionObserver' in window)new IntersectionObserver(function(en,o){if(en[0].isIntersecting&&!vc){vc=true;o.disconnect();try{window.fbq&&fbq('track','ViewContent',{content_ids:['app','pdf'],content_type:'product',currency:cur,value:PAGE.prices[cur].app[1]})}catch(x){}}},{threshold:.3}).observe(off);
 })();
 </script>
 </body>
