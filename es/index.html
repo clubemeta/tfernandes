@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía de Matización 2027 · Thays Fernandes</title>
+<meta name="description" content="La app con 25 recetas de matización, esfumado según fondo natural, diagnóstico y temporizadores. De la peluquera Thays Fernandes, especialista en mechas y análisis cromático.">
+<meta name="theme-color" content="#2A1D17">
+<link rel="icon" href="/app/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guía de Matización 2027 · Thays Fernandes">
+<meta property="og:description" content="25 recetas de matización en tu celular. Más seguridad a la hora de matizar.">
+<meta property="og:image" content="https://thaysfernandes.com.br/img/og-lp-es.jpg">
+<meta property="og:url" content="https://thaysfernandes.com.br/es/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="pt-BR" href="https://thaysfernandes.com.br/">
+<link rel="alternate" hreflang="es" href="https://thaysfernandes.com.br/es/">
+<link rel="alternate" hreflang="en" href="https://thaysfernandes.com.br/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4EDE4; --paper:#FBF7F2; --sand:#E7DACB; --taupe:#BDB3AD;
+  --ink:#2A1D17; --ink-2:#4A3A31; --muted:#7A675B; --caramel:#8A5A3B; --gold:#B98A55;
+  --line:rgba(42,29,23,.12); --radius:22px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--caramel)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.02;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,60px)}
+h2 em,h1 em{font-style:italic;color:var(--caramel);font-weight:500}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:17px 30px;font:600 16px/1 Outfit,sans-serif;text-decoration:none;transition:transform .15s ease,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:#3a2a22}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:rgba(42,29,23,.05)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(244,237,228,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--caramel);font-style:italic}
+.nav nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--ink-2)}
+.nav nav a:hover{color:var(--ink)}
+.nav .aluna{padding:10px 18px;font-size:14px}
+@media(max-width:860px){.nav nav{display:none}.nav .aluna{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:calc(100svh - 64px);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(48px,7.2vw,96px);margin:18px 0 22px}
+.hero .lead{font-size:19px;color:var(--ink-2);max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .note{margin-top:18px;font-size:14px;color:var(--muted)}
+.hero-photo{position:relative;justify-self:end;width:min(100%,500px)}
+.hero-photo .frame{border-radius:260px 260px var(--radius) var(--radius);overflow:hidden;background:var(--taupe);aspect-ratio:741/858}
+.hero-photo .frame img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;background:var(--paper);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(42,29,23,.35);font-size:14px;line-height:1.35}
+.badge b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1}
+.badge.b1{left:-34px;bottom:90px}
+.badge.b2{right:-14px;top:70px}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:28px}
+  .hero-photo{justify-self:center;width:min(86%,420px);order:-1}
+  .badge.b1{left:-10px;bottom:40px}.badge.b2{right:-10px;top:30px}
+}
+
+/* stats */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:28px 10px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1;font-weight:600}
+.stat span{font-size:14px;color:var(--muted)}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}}
+
+section{padding:110px 0}
+@media(max-width:700px){section{padding:76px 0}}
+.head{max-width:720px;margin-bottom:54px}
+.head p{margin-top:18px;color:var(--ink-2);font-size:18px}
+
+/* problem */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain{background:var(--paper);border-radius:var(--radius);padding:30px 26px;border:1px solid var(--line)}
+.pain .n{font-family:"Cormorant Garamond",serif;font-size:56px;line-height:1;color:var(--gold)}
+.pain h3{font-size:28px;margin:12px 0 10px}
+.pain p{color:var(--ink-2);font-size:16px}
+@media(max-width:860px){.pains{grid-template-columns:1fr}}
+
+/* app showcase */
+.app{background:var(--ink);color:var(--cream)}
+.app .eyebrow{color:var(--gold)}
+.app h2 em{color:var(--gold)}
+.app .head p{color:rgba(244,237,228,.75)}
+.app-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.phone{width:300px;max-width:100%;margin:0 auto;border-radius:44px;padding:12px;background:#120c09;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 1.5px #3b2c24}
+.screen{border-radius:34px;overflow:hidden;background:#FBDCB9;color:#2B1A14;height:600px;display:flex;flex-direction:column}
+.screen .top{padding:22px 18px 10px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #E9BD92}
+.screen .top .s{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;color:#6F4A45;line-height:.8}
+.screen .top b{font-family:"Cormorant Garamond",serif;font-size:19px}
+.screen .chips{display:flex;gap:6px;padding:12px 14px 4px;overflow:hidden}
+.screen .chips span{flex:none;font-size:11px;font-weight:600;border:1.5px solid #E9BD92;border-radius:999px;padding:4px 10px}
+.screen .chips span.on{background:#6F4A45;border-color:#6F4A45;color:#FFF4E8}
+.screen .cards{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px 12px;overflow:hidden;flex:1;align-content:start}
+.screen .card{background:#FFF4E8;border-radius:14px;overflow:hidden}
+.screen .card img{aspect-ratio:300/300;object-fit:cover;width:100%}
+.screen .card div{padding:6px 9px 8px;font-size:12px;font-weight:600}
+.screen .card small{display:block;font-weight:400;color:#75574A;font-size:10px}
+.screen .tabs{display:grid;grid-template-columns:repeat(5,1fr);background:#FFF4E8;border-top:1px solid #E9BD92;font-size:9px;font-weight:600;text-align:center;color:#75574A;padding:10px 0 16px}
+.screen .tabs span:first-child{color:#6F4A45}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:28px 34px}
+.feat h3{font-size:26px;margin-bottom:6px;color:var(--cream)}
+.feat p{font-size:15.5px;color:rgba(244,237,228,.72)}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:rgba(185,138,85,.16);display:grid;place-items:center;margin-bottom:14px;color:var(--gold)}
+@media(max-width:900px){.app-grid{grid-template-columns:1fr}.feats{grid-template-columns:1fr}}
+
+/* colors strip */
+.colors .strip{display:flex;gap:14px;overflow-x:auto;padding:4px 22px 18px;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:1160px;margin:0 auto}
+.colors .strip::-webkit-scrollbar{display:none}
+.swatch{flex:none;width:180px;scroll-snap-align:start}
+.swatch .img{border-radius:120px 120px 18px 18px;overflow:hidden;aspect-ratio:5/6;background:var(--sand)}
+.swatch .img img{width:100%;height:100%;object-fit:cover}
+.swatch b{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;margin-top:12px;line-height:1.1}
+.swatch span{font-size:13px;color:var(--muted)}
+.colors .more{margin-top:22px;color:var(--ink-2);font-size:15px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.about .photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:745/820;background:var(--taupe)}
+.about .photo img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--ink-2);margin-top:18px}
+.creds{display:grid;gap:14px;margin-top:30px}
+.cred{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.cred b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;display:block;line-height:1.1}
+.cred span{font-size:15px;color:var(--muted)}
+.cred .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:8px;flex:none}
+@media(max-width:900px){.about .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* gallery */
+.gallery{padding-top:0}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--sand)}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figure:nth-child(2),.gal figure:nth-child(4){margin-top:40px}
+@media(max-width:800px){.gal{grid-template-columns:1fr 1fr}.gal figure:nth-child(4){margin-top:0}.gal figure:nth-child(3){margin-top:-40px}}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;display:flex;flex-direction:column}
+.quote .stars{color:var(--gold);letter-spacing:3px;font-size:14px}
+.quote p{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.25;margin:14px 0 22px;flex:1}
+.quote .who{font-size:14px;color:var(--muted)}
+.quote .who b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* offer */
+.offer{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.plan{border-radius:28px;padding:40px 36px;border:1px solid var(--line);background:var(--cream);display:flex;flex-direction:column}
+.plan.main{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.plan .tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--caramel)}
+.plan.main .tag{color:var(--gold)}
+.plan h3{font-size:42px;margin:10px 0 6px}
+.plan .desc{font-size:16px;color:var(--ink-2)}
+.plan.main .desc{color:rgba(244,237,228,.72)}
+.price{display:flex;align-items:baseline;gap:12px;margin:26px 0 4px}
+.price s{color:var(--muted);font-size:18px}
+.plan.main .price s{color:rgba(244,237,228,.5)}
+.off-tag{display:inline-block;background:var(--gold);color:var(--ink);font:700 12px/1 Outfit,sans-serif;letter-spacing:.06em;border-radius:999px;padding:5px 9px;vertical-align:middle;margin-right:6px}
+.price .off-tag{margin-left:4px;align-self:center}
+.cur-switch{display:none;gap:6px;margin:0 0 24px}
+.cur-switch button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font:600 14px Outfit,sans-serif;cursor:pointer;color:var(--ink)}
+.cur-switch button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.langs{display:flex;gap:4px;font-size:13px;font-weight:600}
+.langs a{text-decoration:none;padding:6px 8px;border-radius:8px;color:var(--muted)}
+.langs a[aria-current]{color:var(--ink);background:var(--sand)}
+.price b{font-family:"Cormorant Garamond",serif;font-size:72px;line-height:.9;font-weight:600}
+.price small{font-size:15px}
+.plan .sub{font-size:14px;color:var(--muted)}
+.plan.main .sub{color:rgba(244,237,228,.6)}
+.plan ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:11px;flex:1}
+.plan li{display:flex;gap:12px;font-size:16px}
+.plan li::before{content:"";width:18px;height:18px;flex:none;margin-top:4px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%232A1D17' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan.main .btn-ink{background:var(--cream);color:var(--ink)}
+.plan.main .btn-ink:hover{background:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;color:var(--muted)}
+.plan.main .trust{color:rgba(244,237,228,.6)}
+@media(max-width:860px){.plans{grid-template-columns:1fr}.plan{padding:32px 24px}}
+
+/* guarantee */
+.guar .wrap{display:flex;gap:40px;align-items:center;max-width:900px}
+.seal{flex:none;width:150px;height:150px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;text-align:center;font-family:"Cormorant Garamond",serif;position:relative}
+.seal b{font-size:64px;line-height:.8;display:block}
+.seal span{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-family:Outfit,sans-serif;font-weight:600}
+.guar p{color:var(--ink-2);margin-top:12px}
+@media(max-width:700px){.guar .wrap{flex-direction:column;text-align:center}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1.2}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:Outfit,sans-serif;font-weight:300;font-size:30px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--ink-2);max-width:680px}
+
+/* final */
+.final{background:var(--ink);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(42px,6vw,76px)}
+.final h2 em{color:var(--gold)}
+.final p{color:rgba(244,237,228,.72);margin:20px auto 34px;max-width:560px}
+.final .btn-ink{background:var(--cream);color:var(--ink)}
+.final .btn-line{color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(244,237,228,.6)}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+
+footer{padding:40px 0 calc(110px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(min-width:861px){footer{padding-bottom:40px}}
+
+/* sticky mobile cta */
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s ease}
+.sticky.show{transform:none}
+.sticky div{flex:1;font-size:14px;line-height:1.25}
+.sticky div b{font-family:"Cormorant Garamond",serif;font-size:20px;display:block}
+.sticky .btn{background:var(--cream);color:var(--ink);padding:13px 20px;font-size:15px}
+@media(max-width:860px){.sticky{display:flex}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,13,10,.6);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:var(--paper);border-radius:28px;width:100%;max-width:460px;padding:32px 26px calc(26px + env(safe-area-inset-bottom,0px));position:relative;animation:up .28s ease}
+@media(min-width:600px){.modal{align-items:center}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:34px;margin:6px 0 6px}
+.sheet .sub{color:var(--ink-2);font-size:15px;margin-bottom:22px}
+.sheet label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
+.sheet input{width:100%;padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:16px Outfit,sans-serif;color:var(--ink)}
+.sheet input:focus{outline:none;border-color:var(--caramel)}
+.sheet input.err{border-color:#B4553E}
+.sheet .btn{width:100%;margin-top:22px}
+.sheet .fine{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+.close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--sand);font-size:22px;cursor:pointer;color:var(--ink)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+<!-- Meta Pixel · Curso Thays Fernandes -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','911772247167130');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=911772247167130&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo">Thays <span>Fernandes</span></a>
+    <nav aria-label="Secciones">
+      <a href="#app">La app</a>
+      <a href="#cores">Recetas</a>
+      <a href="#thays">Quién es Thays</a>
+      <a href="#oferta">Planes</a>
+      <a href="#duvidas">Preguntas</a>
+    </nav>
+    <div class="langs" aria-label="Idioma"><a href="/" hreflang="pt-BR">PT</a><a href="/es/" aria-current="page" hreflang="es">ES</a><a href="/en/" hreflang="en">EN</a></div>
+    <a class="btn btn-line aluna" href="/app/?lang=es">Área de alumnas</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Guía de Matización · Edición 2027</span>
+        <h1>El color correcto,<br><em>a la primera.</em></h1>
+        <p class="lead">25 recetas de matización con gramos, oxidante y tiempo exactos, directo en tu celular. La abres en el lavacabezas y matizas con seguridad, sin adivinar y sin retrabajo.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="#oferta">Quiero la Guía</a>
+          <a class="btn btn-line" href="#app">Ver qué incluye</a>
+        </div>
+        <p class="note"><span class="off-tag">50% OFF</span> Desde <span data-pr="pdf"></span> · Acceso inmediato · 7 días de garantía</p>
+      </div>
+      <div class="hero-photo">
+        <div class="frame"><img src="/img/thays-studio.jpg" alt="Thays Fernandes, peluquera especialista en mechas" width="741" height="858" fetchpriority="high"></div>
+        <div class="badge b1"><b>+1.000</b>alumnas formadas</div>
+        <div class="badge b2"><b>25</b>recetas listas</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>+1.000</b><span>alumnas formadas</span></div>
+      <div class="stat"><b>21,2K</b><span>seguidoras</span></div>
+      <div class="stat"><b>25</b><span>recetas de matización</span></div>
+      <div class="stat"><b>7 días</b><span>de garantía</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">El problema</span>
+        <h2>La mecha linda en el salón <em>no puede ponerse amarilla</em> en dos semanas.</h2>
+        <p>Casi siempre el error no está en la técnica de mechas. Está en el fondo de aclarado que no combinó con el matizador, o en los gramos medidos a ojo.</p>
+      </div>
+      <div class="pains">
+        <div class="pain reveal"><div class="n">01</div><h3>Fondo equivocado</h3><p>Matizar un fondo 8 con receta de fondo 10 es pedir que el color salga amarillento u opaco.</p></div>
+        <div class="pain reveal"><div class="n">02</div><h3>Receta de memoria</h3><p>Sin los gramos y el oxidante correctos, cada clienta sale distinta y no logras repetir el resultado.</p></div>
+        <div class="pain reveal"><div class="n">03</div><h3>Producto a la basura</h3><p>Errar el color cuesta producto, tiempo de sillón y, peor, la confianza de la clienta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="app">
+    <div class="wrap">
+      <div class="app-grid">
+        <div class="phone reveal" aria-hidden="true">
+          <div class="screen">
+            <div class="top"><span class="s">Guía</span><b>de Matización</b></div>
+            <div class="chips"><span class="on">Todas</span><span>Rubios</span><span>Iluminados</span><span>Castaños</span></div>
+            <div class="cards">
+              <div class="card"><img src="/img/cores/ice-cream.jpg" alt=""><div>Ice Cream<small>Fría · fondo 10</small></div></div>
+              <div class="card"><img src="/img/cores/mel.jpg" alt=""><div>Miel<small>Neutra cálida · 7/8</small></div></div>
+              <div class="card"><img src="/img/cores/perola.jpg" alt=""><div>Perla<small>Fría · fondo 10</small></div></div>
+              <div class="card"><img src="/img/cores/caramelo.jpg" alt=""><div>Caramelo<small>Cálida · fondo 8</small></div></div>
+              <div class="card"><img src="/img/cores/dourado.jpg" alt=""><div>Dorado<small>Neutra cálida · 9</small></div></div>
+              <div class="card"><img src="/img/cores/cobre-dourado.jpg" alt=""><div>Cobre Dorado<small>Cálida</small></div></div>
+            </div>
+            <div class="tabs"><span>Colores</span><span>Diagnóstico</span><span>Timer</span><span>Fichas</span><span>Guía</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="head reveal" style="margin-bottom:40px">
+            <span class="eyebrow">Qué incluye</span>
+            <h2>No es solo un PDF. <em>Es una app para el lavacabezas.</em></h2>
+            <p>Hecha para usar en el celular, con la clienta en el sillón y las manos ocupadas.</p>
+          </div>
+          <div class="feats">
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11z"/></svg></div><h3>25 recetas exactas</h3><p>Matizador y esfumado de raíz con gramos, oxidante y tiempo. Rubios, iluminados, castaños y pelirrojos.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></div><h3>Gramos según volumen</h3><p>Elige corto, medio, largo o muy abundante y la app recalcula toda la receta al instante.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></div><h3>Diagnóstico</h3><p>Indica el fondo natural y hasta dónde aclaró: la app muestra qué colores acepta ese cabello.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></div><h3>Temporizadores</h3><p>Esfumado de 10 + 10 minutos y matizador con alarma. Varios a la vez, uno por clienta.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Ficha de la clienta</h3><p>Guarda lo que hiciste, con fotos de antes y después, y repite el resultado en la próxima visita.</p></div>
+            <div class="feat reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Pregúntale a la guía</h3><p>Describe la situación de la clienta y recibe orientación basada en las recetas de la guía.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="colors" id="cores">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Las recetas</span>
+        <h2>Del <em>Ice Cream</em> al Cobre Dorado.</h2>
+        <p>Cada color viene con el fondo de aclarado correcto, la temperatura y la paleta que favorece a la clienta.</p>
+      </div>
+    </div>
+    <div class="strip reveal" tabindex="0" aria-label="Algunos colores de la guía">
+      <div class="swatch"><div class="img"><img src="/img/cores/ice-cream.jpg" alt="Ilustración del tono Ice Cream" loading="lazy"></div><b>Ice Cream</b><span>Fría · Verano</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/perola.jpg" alt="Ilustración del tono Perla" loading="lazy"></div><b>Perla</b><span>Fría · Verano</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/baunilha.jpg" alt="Ilustración del tono Vainilla" loading="lazy"></div><b>Vainilla</b><span>Neutra fría · Verano suave</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/dourado.jpg" alt="Ilustración del tono Dorado" loading="lazy"></div><b>Dorado</b><span>Neutra cálida · Primavera</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/areia.jpg" alt="Ilustración del tono Arena" loading="lazy"></div><b>Arena</b><span>Neutra fría · Primavera suave</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/mel.jpg" alt="Ilustración del tono Miel" loading="lazy"></div><b>Miel</b><span>Neutra cálida · Otoño suave</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/pessego.jpg" alt="Ilustración del tono Durazno" loading="lazy"></div><b>Durazno</b><span>Cálida · Primavera cálida</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/caramelo.jpg" alt="Ilustración del tono Caramelo" loading="lazy"></div><b>Caramelo</b><span>Cálida · Otoño cálido</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/chocolate.jpg" alt="Ilustración del tono Chocolate" loading="lazy"></div><b>Chocolate</b><span>Neutra cálida · Otoño oscuro</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/brunette-rose.jpg" alt="Ilustración del tono Brunette Rose" loading="lazy"></div><b>Brunette Rose</b><span>Fría · Verano</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/cobre-dourado.jpg" alt="Ilustración del tono Cobre Dorado" loading="lazy"></div><b>Cobre Dorado</b><span>Cálida · Otoño cálido</span></div>
+      <div class="swatch"><div class="img"><img src="/img/cores/ruivo-natural.jpg" alt="Ilustración del tono Pelirrojo Natural" loading="lazy"></div><b>Pelirrojo Natural</b><span>Cálida · Otoño cálido</span></div>
+    </div>
+    <div class="wrap"><p class="more">Y 13 colores más: Rubio Mantequilla, Dulce de Leche, Avellana, Azúcar Moreno, Beige Cappuccino, Canela, Dark Chocolate, Cappuccino, Café, Coñac, Cobrizo, Pelirrojo Dorado y Cobre Natural.</p></div>
+  </section>
+
+  <section class="about" id="thays" style="background:var(--paper);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="photo reveal"><img src="/img/thays-perfil.jpg" alt="Retrato de perfil de Thays Fernandes" loading="lazy" width="745" height="820"></div>
+      <div class="reveal">
+        <span class="eyebrow">Quién es Thays</span>
+        <h2>Colorimetría de alto nivel, <em>explicada simple.</em></h2>
+        <p>Thays Fernandes es peluquera, especialista en mechas y análisis cromático, con salón propio en Teresina, Brasil. Ya formó a más de mil alumnas y reúne a más de 21 mil seguidoras que acompañan su trabajo todos los días.</p>
+        <p>La guía nació de las recetas que ella usa en su propio salón. Ahora caben en tu bolsillo.</p>
+        <div class="creds">
+          <div class="cred"><span class="dot"></span><div><b>Especialista en mechas y análisis cromático</b><span>Formación técnica y especializada</span></div></div>
+          <div class="cred"><span class="dot"></span><div><b>Reconocimiento en medios nacionales</b><span>Apariciones en programas de TV de Brasil</span></div></div>
+          <div class="cred"><span class="dot"></span><div><b>Visagismo y colorimetría avanzada</b><span>Método propio de personalización del color</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" style="background:var(--paper)">
+    <div class="wrap">
+      <div class="gal">
+        <figure class="reveal"><img src="/img/thays-mechas.jpg" alt="Thays haciendo mechas a una clienta" loading="lazy"></figure>
+        <figure class="reveal"><img src="/img/thays-cartela.jpg" alt="Thays sosteniendo la carta de colores" loading="lazy"></figure>
+        <figure class="reveal"><img src="/img/thays-cliente.jpg" alt="Thays con una clienta en el lavacabezas" loading="lazy"></figure>
+        <figure class="reveal"><img src="/img/thays-alunas.jpg" alt="Thays con alumnas en el salón" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Resultados reales</span>
+        <h2>Lo que dicen <em>las alumnas.</em></h2>
+      </div>
+      <div class="quotes">
+        <div class="quote reveal"><div class="stars">★★★★★</div><p>“Mis mechas se ponían amarillas en 2 semanas. Después de la guía, duraron más de 2 meses brillando.”</p><div class="who"><b>Ana Paula S.</b> · São Paulo, Brasil</div></div>
+        <div class="quote reveal"><div class="stars">★★★★★</div><p>“Empecé sin saber nada de mechas. Hoy atiendo a más de 15 clientas por semana. Thays explica de una forma que cualquiera entiende.”</p><div class="who"><b>Carla M.</b> · Fortaleza, Brasil</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="oferta">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Planes</span>
+        <h2>PDF o <em>app completa.</em></h2>
+      </div>
+      <div class="cur-switch" id="curs" role="group" aria-label="Moneda"></div>
+      <div class="plans">
+        <div class="plan reveal">
+          <span class="tag">Guía en PDF</span>
+          <h3>Para consultar e imprimir</h3>
+          <p class="desc">Las recetas de la guía en un archivo para tener en el celular o imprimir para el salón.</p>
+          <div class="price"><s data-pr="pdf-old"></s><b data-pr="pdf"></b><span class="off-tag">-50%</span></div>
+          <p class="sub">50% OFF ya aplicado en el pago · acceso de por vida</p>
+          <ul>
+            <li>25 recetas de matización con gramos, oxidante y tiempo</li>
+            <li>Esfumado de raíz para cada fondo natural (3.0 a 7.0)</li>
+            <li>Tabla de fondos de aclarado del nivel 1 al 10</li>
+            <li>Paletas de color: Verano, Invierno, Primavera y Otoño</li>
+          </ul>
+          <button class="btn btn-line" data-open="guia" data-oferta="pdf">Quiero el PDF · <span data-pr="pdf"></span></button>
+          <div class="trust"><span>Acceso inmediato</span><span>7 días de garantía</span></div>
+        </div>
+        <div class="plan main reveal">
+          <span class="tag">El más elegido · App + PDF</span>
+          <h3>La app para el lavacabezas</h3>
+          <p class="desc">Todo lo del PDF, más las herramientas para usar con la clienta en el sillón.</p>
+          <div class="price"><s data-pr="app-old"></s><b data-pr="app"></b><span class="off-tag">-50%</span></div>
+          <p class="sub">50% OFF ya aplicado en el pago · acceso de por vida</p>
+          <ul>
+            <li>Todo lo de la Guía en PDF</li>
+            <li>Gramos recalculados según volumen de cabello</li>
+            <li>Diagnóstico: qué colores acepta el cabello</li>
+            <li>Temporizadores con alarma</li>
+            <li>Fichas de clientas con fotos de antes y después</li>
+            <li>Asistente “Pregúntale a la guía” y novedades sin costo extra</li>
+          </ul>
+          <button class="btn btn-ink" data-open="guia" data-oferta="app">Quiero la App · <span data-pr="app"></span></button>
+          <div class="trust"><span>Acceso inmediato</span><span>7 días de garantía</span><span>Hotmart</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guar">
+    <div class="wrap reveal">
+      <div class="seal"><div><b class="serif">7</b><span>días</span></div></div>
+      <div>
+        <span class="eyebrow">Garantía incondicional</span>
+        <h2 style="font-size:clamp(34px,4.4vw,52px);margin-top:8px">Pruébala en tu salón, <em>sin riesgo.</em></h2>
+        <p>Si por cualquier motivo la guía no es para ti, pide el reembolso en hasta 7 días por Hotmart y recibes el 100% de vuelta, sin preguntas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" style="padding-top:0">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Preguntas</span><h2>Preguntas <em>frecuentes.</em></h2></div>
+      <div class="faq">
+        <details><summary>¿Sirve para principiantes?</summary><p>Sí. Cada receta trae gramos, oxidante y tiempo, y la app muestra qué colores acepta el cabello después del aclarado. Quien ya hace mechas hace años la usa para ganar agilidad y repetir resultados.</p></details>
+        <details><summary>¿Cómo recibo el acceso?</summary><p>Al instante, después de confirmar el pago. Entras en thaysfernandes.com.br/app con el mismo correo de la compra y recibes un código de acceso, sin contraseña. Puedes instalar la app en la pantalla del celular.</p></details>
+        <details><summary>¿Qué marcas de matizador usa la guía?</summary><p>Las recetas de matizador usan Wella y las de pelirrojo usan Igora (Schwarzkopf). Con otra marca la numeración cambia, así que el resultado puede variar.</p></details>
+        <details><summary>¿Funciona en el celular y en la computadora?</summary><p>Sí. La app funciona en cualquier navegador y fue pensada para el celular, con letras grandes y temporizadores para usar en el lavacabezas. Tus fichas quedan guardadas en tu cuenta.</p></details>
+        <details><summary>¿Cuál es la diferencia entre el PDF y la app?</summary><p>El PDF trae las recetas y tablas para consultar o imprimir. La app trae todo eso y más: recalcula los gramos según el volumen de cabello, muestra los colores posibles para cada fondo, tiene temporizadores y guarda las fichas de tus clientas. Quien compra la app recibe también el PDF.</p></details>
+        <details><summary>¿Tiene videoclases?</summary><p>No. La guía va directo al grano: recetas y herramientas de consulta para el día a día del salón.</p></details>
+        <details><summary>¿Y si no me gusta?</summary><p>Tienes 7 días de garantía incondicional. Pide el reembolso por Hotmart y recibes el 100% del valor.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap reveal">
+      <span class="eyebrow" style="color:var(--gold)">Guía de Matización 2027</span>
+      <h2 style="margin-top:14px">Tu próxima clienta<br><em>merece el color correcto.</em></h2>
+      <p>App + PDF por <span data-pr="app"></span> o solo el PDF por <span data-pr="pdf"></span>, con 50% de descuento ya aplicado en el pago. Acceso inmediato y 7 días de garantía.</p>
+      <div class="ctas">
+        <button class="btn btn-ink" data-open="guia" data-oferta="app">Quiero la App · <span data-pr="app"></span></button>
+        <button class="btn btn-line" data-open="guia" data-oferta="pdf">Solo el PDF · <span data-pr="pdf"></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano">2027</span> Thays Fernandes · Salón de Belleza y Estética</span>
+    <nav aria-label="Pie de página">
+      <a href="/app/?lang=es">Área de alumnas</a>
+      <a href="https://instagram.com/thaysfernanndes" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:thayslorita@gmail.com">Contacto</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div><b>Guía de Matización</b>App <span data-pr="app"></span> · PDF <span data-pr="pdf"></span></div>
+  <a class="btn" href="#oferta">Ver planes</a>
+</div>
+
+<div class="modal" id="m-guia" role="dialog" aria-modal="true" aria-labelledby="t-guia">
+  <form class="sheet" data-form="guia" novalidate>
+    <button type="button" class="close" data-close aria-label="Cerrar">×</button>
+    <span class="eyebrow">Casi listo</span>
+    <h3 id="t-guia">Tus datos para el acceso</h3>
+    <p class="sub" id="g-sub">Usa el correo con el que entrarás a la app. Ya va completado en el pago.</p>
+    <label for="g-nome">Nombre completo</label><input id="g-nome" name="nome" autocomplete="name" required>
+    <label for="g-whats">WhatsApp (opcional)</label><input id="g-whats" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+54 9 11 1234-5678">
+    <label for="g-email">Correo electrónico</label><input id="g-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+    <button class="btn btn-ink" type="submit" id="g-btn">Ir al pago</button>
+    <p class="fine">Pago seguro con Hotmart · 7 días de garantía</p>
+  </form>
+</div>
+
+<script>
+(function(){
+  // ===== CONFIGURAÇÃO DE PREÇOS E LINKS (edite aqui) =====
+  var PAGE={lang:'es',curs:['USD','EUR'],
+    links:{BRL:{app:'https://pay.hotmart.com/K97814978W?off=ethwnz6o',pdf:'https://pay.hotmart.com/F108751236D?off=i9bl4mp6'},
+           USD:{app:'https://pay.hotmart.com/K97814978W?off=d2d8pn4j',pdf:'https://pay.hotmart.com/F108751236D?off=8blfk3gh'},
+           EUR:{app:'https://pay.hotmart.com/K97814978W?off=oekezwej',pdf:'https://pay.hotmart.com/F108751236D?off=bx3kyc3t'}},
+    prices:{BRL:{app:[134,67],pdf:[94,47]},USD:{app:[58,29],pdf:[38,19]},EUR:{app:[54,27],pdf:[34,17]}},
+    cupom:'DESCONTO50',
+    txt:{pay:'Ir al pago · ',pdfsub:'El PDF llega a tu correo justo después de confirmar el pago.',appsub:'Usa el correo con el que entrarás a la app. Ya va completado en el pago.'}};
+  // =========================================================
+  var cur=PAGE.curs[0];
+  try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(PAGE.curs.indexOf('EUR')>-1&&/^Europe\//.test(tz))cur='EUR';var sv=localStorage.getItem('tf-cur');if(sv&&PAGE.curs.indexOf(sv)>-1)cur=sv}catch(e){}
+  function fmt(v,c){if(c==='USD')return 'US$ '+v;if(c==='EUR')return PAGE.lang==='en'?'€'+v:v+' €';return 'R$ '+v}
+  function paint(){
+    var P=PAGE.prices[cur];
+    document.querySelectorAll('[data-pr]').forEach(function(el){var k=el.getAttribute('data-pr'),old=/-old$/.test(k),pl=k.replace('-old','');el.textContent=fmt(P[pl][old?0:1],cur)});
+    var cs=document.getElementById('curs');
+    if(PAGE.curs.length>1){cs.style.display='flex';cs.innerHTML=PAGE.curs.map(function(c){return '<button type="button" data-cur="'+c+'" aria-pressed="'+(c===cur)+'">'+{USD:'US$ Dólar',EUR:'€ Euro',BRL:'R$ Real'}[c]+'</button>'}).join('')}
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-cur]');if(b){cur=b.getAttribute('data-cur');try{localStorage.setItem('tf-cur',cur)}catch(x){}paint()}});
+  paint();
+  var oferta='app';
+  var GRUPO='https://chat.whatsapp.com/CajLi7xWHHmCAXA31n5Ygy';
+  var SB='https://wyyihmlohqvnkzdclnfc.supabase.co/rest/v1/leads';
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5eWlobWxvaHF2bmt6ZGNsbmZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjA1MjQsImV4cCI6MjExMTY5NjUyNH0._1W5SQQnkFVtEuYppeNagFO2zlPN488WfSAMBnnGmJU';
+  var utm=(location.search||'').slice(1,500);
+  var last=null;
+
+  function open(id){var m=document.getElementById('m-'+id);if(!m)return;last=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){var i=m.querySelector('input');if(i)i.focus()},60)}
+  function close(m){m.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]');if(o){e.preventDefault();if(o.dataset.oferta){oferta=o.dataset.oferta;var pdf=oferta==='pdf';document.getElementById('g-btn').textContent=PAGE.txt.pay+fmt(PAGE.prices[cur][oferta][1],cur);document.getElementById('g-sub').textContent=pdf?PAGE.txt.pdfsub:PAGE.txt.appsub}open(o.getAttribute('data-open'));return}
+    var c=e.target.closest('[data-close]');if(c){close(c.closest('.modal'));return}
+    if(e.target.classList&&e.target.classList.contains('modal'))close(e.target);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.querySelector('.modal.open');if(m)close(m)}});
+
+  function mask(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>6)return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);if(v.length>2)return '('+v.slice(0,2)+') '+v.slice(2);return v.length?'('+v:''}
+  if(PAGE.lang==='pt')document.querySelectorAll('input[name="whatsapp"]').forEach(function(i){i.addEventListener('input',function(){i.value=mask(i.value)})});
+
+  function saveLead(data){
+    try{return fetch(SB,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},body:JSON.stringify(data),keepalive:true}).catch(function(){})}
+    catch(e){return Promise.resolve()}
+  }
+  document.querySelectorAll('form[data-form]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var nome=f.nome.value.trim(),email=f.email.value.trim().toLowerCase(),wa=f.whatsapp.value.replace(/\D/g,'');
+      f.nome.classList.toggle('err',!nome);
+      var okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);f.email.classList.toggle('err',!okMail);
+      if(!nome||!okMail){(!nome?f.nome:f.email).focus();return}
+      var tipo=f.getAttribute('data-form'),btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Abrindo…';
+      var dest;
+      if(tipo==='guia'){var base=PAGE.links[cur][oferta];var q=['checkoutMode=10','offDiscount='+encodeURIComponent(PAGE.cupom),'name='+encodeURIComponent(nome),'email='+encodeURIComponent(email)];if(wa&&cur==='BRL'&&wa.length>=10){q.push('phoneac='+wa.slice(0,2),'phonenumber='+wa.slice(2))}else if(wa){q.push('phonenumber='+wa)}var sp=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=sp.get(k);if(v)q.push(k+'='+encodeURIComponent(v.slice(0,100)))});var src=sp.get('utm_source'),sck=sp.get('utm_campaign');if(src)q.push('src='+encodeURIComponent(src.slice(0,60)));if(sck)q.push('sck='+encodeURIComponent((sck+(sp.get('utm_content')?'_'+sp.get('utm_content'):'')).slice(0,100)));dest=base+(base.indexOf('?')>-1?'&':'?')+q.join('&')}
+      else dest=GRUPO;
+      try{if(window.fbq){var val=PAGE.prices[cur][oferta][1];fbq('track','Lead',{content_name:oferta,value:val,currency:cur});fbq('track','InitiateCheckout',{content_ids:[oferta],content_type:'product',value:val,currency:cur,num_items:1})}}catch(x){}
+      var p=saveLead({origem:tipo==='guia'?'checkout_guia':'lista_curso',utm:((utm?utm+'&':'')+'oferta='+oferta+'&moeda='+cur+'&lang='+PAGE.lang).slice(0,500),nome:nome,email:email,whatsapp:wa||null});
+      var go=function(){location.href=dest};
+      Promise.race([p,new Promise(function(r){setTimeout(r,900)})]).then(go,go);
+    });
+  });
+
+  // aparece a barra fixa depois do topo
+  var sticky=document.getElementById('sticky'),hero=document.querySelector('.hero');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){sticky.classList.toggle('show',!en[0].isIntersecting)},{threshold:0}).observe(hero);
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  document.getElementById('ano').textContent=new Date().getFullYear();
+  var off=document.getElementById('oferta'),vc=false;
+  if(off&&'IntersectionObserver' in window)new IntersectionObserver(function(en,o){if(en[0].isIntersecting&&!vc){vc=true;o.disconnect();try{window.fbq&&fbq('track','ViewContent',{content_ids:['app','pdf'],content_type:'product',currency:cur,value:PAGE.prices[cur].app[1]})}catch(x){}}},{threshold:.3}).observe(off);
+})();
+</script>
+</body>
+</html>
