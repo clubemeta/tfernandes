@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guia de Lavatório 2027 · Área da aluna | Thays Fernandes</title>
+<title>Guia de Lavatório APP· Área da aluna | Thays Fernandes</title>
 <meta name="description" content="App do Guia de Lavatório: +25 receitas de tonalização, esfumado por fundo natural, diagnóstico, timers e fichas de clientes.">
 <meta name="theme-color" content="#6F4A45">
 <meta name="robots" content="noindex">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Guia Lavatório">
-<meta property="og:title" content="Guia de Lavatório 2027 · Thays Fernandes">
+<meta property="og:title" content="Guia de Lavatório APP · Thays Fernandes">
 <meta property="og:description" content="O app das alunas: receitas de tonalização, diagnóstico, timers e fichas de clientes.">
 <meta property="og:image" content="https://thaysfernandes.com.br/app/og.jpg">
 <meta property="og:url" content="https://thaysfernandes.com.br/app/">
@@ -205,7 +205,7 @@ ol.safe li{margin:6px 0}
   <div class="top-in">
     <span class="script" aria-hidden="true">Guia</span>
     <div class="brand"><h1>de Lavatório</h1><small>Mais segurança na hora de tonalizar</small></div>
-    <span class="year">2027</span>
+    <span class="year">APP</span>
     <button class="acct" id="acctbtn" data-act="conta" aria-label="Minha conta" hidden></button>
   </div>
 </header>
@@ -520,7 +520,7 @@ function viewConta(){
    <div class="wrap" style="padding-bottom:40px">
     <p style="color:var(--muted);margin-top:14px">${esc(u.email||'')}</p>
     <h2 class="sec" style="margin-top:10px">Meus produtos</h2>
-    <div class="prodcard"><span style="font-size:26px">📖</span><div><b>Guia de Lavatório 2027</b><small>Acesso ativo · este app</small></div></div>
+    <div class="prodcard"><span style="font-size:26px">📖</span><div><b>Guia de Lavatório APP</b><small>Acesso ativo · este app</small></div></div>
     ${has('curso')?`<div class="prodcard"><span style="font-size:26px">🔥</span><div style="flex:1"><b>Curso Viver de Mechas</b><small>${c.curso_url?'Aulas, módulos e certificado':'As aulas aparecem aqui assim que forem liberadas'}</small></div>${c.curso_url?`<a class="btn small" style="text-decoration:none" href="${esc(c.curso_url)}" target="_blank" rel="noopener">Abrir</a>`:''}</div>`
       :`<div class="prodcard"><span style="font-size:26px">🔥</span><div style="flex:1"><b>Curso Viver de Mechas</b><small>Da técnica ao negócio, com o guia incluído</small></div><a class="btn ghost small" style="text-decoration:none" href="https://thaysfernandes.com.br/" target="_blank" rel="noopener">Conhecer</a></div>`}
     ${standalone?'':`<h2 class="sec">Instalar no celular</h2><div class="step">${installEvt?'<button class="btn full" data-act="instalar">Instalar o app</button>':ios?'<p style="margin:0">No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>':'<p style="margin:0">No menu do navegador, toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>'}</div>`}
