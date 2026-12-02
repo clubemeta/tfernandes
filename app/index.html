@@ -222,85 +222,11 @@ const VOL={curto:{l:'Curto',m:.7},medio:{l:'Médio',m:1},longo:{l:'Longo',m:1.4}
 const TEMP={'fria':['Fria','#6E8FB0'],'neutra-fria':['Neutra fria','#9AA9B0'],'neutra':['Neutra','#A99A88'],'neutra-quente':['Neutra quente','#C9A06A'],'quente':['Quente','#C2702F']};
 const FAM={loiros:'Loiros',iluminados:'Iluminados',castanhos:'Castanhos',ruivos:'Ruivos'};
 const FUNDOS={10:['Loiro claríssimo','Amarelo pálido','#F3EFA6'],9:['Loiro muito claro','Amarelo','#EEE47F'],8:['Loiro claro','Amarelo escuro','#E5C95A'],7:['Loiro médio','Dourado','#D9A53A'],6:['Loiro escuro','Laranja dourado','#E3862E'],5:['Castanho claro','Laranja','#E26722'],4:['Castanho médio','Vermelho alaranjado','#D03A16'],3:['Castanho escuro','Vermelho escuro alaranjado','#AE1A0E'],2:['Castanho escuríssimo','Castanho avermelhado','#5E140C'],1:['Preto','Castanho escuro avermelhado','#2A0B07']};
-const ESF_BASE={3:[['6.0',3],['4.0',20]],4:[['6.0',5],['4.0',15]],5:[['6.0',10],['4.0',10]],6:[['6.0',15],['4.0',5]],7:[['6.0',20],['7.1',5]]};
+let ESF_BASE={}; // carregado do banco após o login
 
-const esf=(mix,v,g,min=[10,10])=>({k:'esf',t:'Esfumado',sub:'Raiz e pezinho das mechas',it:[...mix,['OX '+v+'V',g]],min});
-const cor=(mix,v,g,min=[10,10])=>({k:'cor',t:'Tonalizante',sub:'Comprimento e pontas',it:[...mix,['OX '+v+'V',g]],min});
-const sugOX=s=>{s.it[s.it.length-1][3]=true;return s};
-const ruivo=(pre,mix,v)=>({
-  natural:[
-    {k:'r1',t:'Etapa 1',sub:'Pré-pigmentação, a 3 dedos da raiz',it:[[pre,50],['OX 30V',null,'g']],min:[30]},
-    {k:'r2',t:'Etapa 2',sub:'Coloração',it:[...mix,['OX '+v+'V',60,'ml']],min:[40]}],
-  colorido:[
-    {k:'r1',t:'Etapa 1',sub:'Abertura com pó, a 3 dedos da raiz',it:[['Pó descolorante',20],['OX 10V',40]],min:[30]},
-    {k:'r2',t:'Etapa 2',sub:'Coloração',it:[...mix,['OX '+v+'V',60,'ml']],min:[40]}]
-});
-const REV_RUIVO='Na etapa 1 do cabelo natural, o original não diz a quantidade de OX 30V. Com 30V a mistura também clareia, então vale confirmar a proporção na bula do fabricante.';
-
-const R=[
- {id:'ice-cream',n:'Ice Cream',fam:'loiros',temp:'fria',cart:['Verão','Verão suave'],fundo:[10],sw:['#7B6A58','#E4DAC6','#F6F1E6'],
-  steps:[esf([['6.0',15],['4.0',10]],10,20,[10,5]),cor([['10',20],['10.36',10]],10,30,[15])]},
- {id:'perola',n:'Pérola',fam:'loiros',temp:'fria',cart:['Verão'],fundo:[10],sw:['#6F6152','#D7CBB4','#F0E8D4'],
-  steps:[esf([['6.0',10],['4.0',10]],10,20),cor([['10',20],['10.69',10]],10,30,[10])]},
- {id:'baunilha',n:'Baunilha',fam:'loiros',temp:'neutra-fria',cart:['Verão suave'],fundo:[9],sw:['#6B5541','#D5BC8C','#EEDDB2'],
-  steps:[esf([['6.0',5],['4.0',15]],10,20),cor([['10',20],['10.38',10],['0.33',10]],10,30)]},
- {id:'manteiga',n:'Loiro Manteiga',fam:'loiros',temp:'neutra-fria',cart:['Verão suave'],fundo:[9],sw:['#8A7458','#CDAE78','#E9D39D'],
-  steps:[sugOX(esf([['6.0',10],['7.1',5]],10,20)),sugOX(cor([['10',20],['0.33',10]],10,30))],
-  alerta:'Confira se o fundo natural da cliente é parecido com o da referência antes de fazer o esfumado.',
-  rev:['O original não informa a quantidade de OX desta receita. O app sugere 30 g na cor e 20 g no esfumado, como nas receitas parecidas.']},
- {id:'dourado',n:'Dourado',fam:'loiros',temp:'neutra-quente',cart:['Primavera'],fundo:[9],sw:['#6A4E35','#C79852','#E3C07C'],
-  steps:[esf([['6.0',5],['4.0',10]],6,20),cor([['9.7',10],['8.05',5],['0.33',5]],10,30)]},
- {id:'areia',n:'Areia',fam:'loiros',temp:'neutra-fria',cart:['Primavera suave','Verão'],fundo:[9],sw:['#4A3626','#B78C5C','#DDBB85'],
-  steps:[esf([['6.0',10],['4.0',15]],10,20),cor([['8.38',10],['9.7',10],['10',10]],10,30)],
-  alerta:'A quantidade de OX acompanha o volume de cabelo: 30 g é para cabelo médio. Ajuste no seletor de volume.'},
- {id:'doce-de-leite',n:'Doce de Leite',fam:'iluminados',temp:'neutra-quente',cart:['Primavera','Outono suave'],fundo:[9],sw:['#3E2B1E','#A8743E','#D7A866'],
-  steps:[esf([['6.0',5],['4.0',10]],5,20),cor([['9.7',10],['8.05',5],['7.35',5]],10,30)],
-  rev:['No original, o título indica fundo 9, mas a faixa de cor mostra fundo 8 (amarelo). Confirme qual vale.']},
- {id:'avela',n:'Avelã',fam:'iluminados',temp:'quente',cart:['Outono'],fundo:[8,7],sw:['#3A281C','#9A6838','#C99358'],
-  steps:[esf([['6.0',5],['4.0',15],['0.33',5]],5,20),cor([['7.35',15],['8.05',10]],10,20)],
-  alerta:'Para chegar nessa cor, o clareamento precisa abrir para um fundo quente.'},
- {id:'acucar-mascavo',n:'Açúcar Mascavo',fam:'iluminados',temp:'quente',cart:['Outono','Primavera quente'],fundo:[7],sw:['#4A3222','#A0683A','#C8925E'],
-  steps:[esf([['6.0',5],['4.0',15]],5,20),cor([['7.3',20],['8.35',10]],10,30)]},
- {id:'pessego',n:'Pêssego',fam:'iluminados',temp:'quente',cart:['Primavera quente'],fundo:[8],sw:['#5A3E2A','#CB894C','#E8B37A'],
-  steps:[esf([['6.0',5],['4.0',15],['0.33',5]],5,20),cor([['10.34',10],['8.35',5],['0.34',5]],5,30)],
-  alerta:'O fundo precisa abrir para tons amarelados e alaranjados.',
-  rev:['O corretor aparece como 0.34 aqui e 0.33 nas outras receitas. Confira o código.']},
- {id:'mel',n:'Mel',fam:'iluminados',temp:'neutra-quente',cart:['Outono suave','Primavera brilhante'],fundo:[7,8],sw:['#3B2A1E','#9C6933','#C99A5A'],
-  steps:[esf([['6.0',5],['4.0',10],['0.33',5]],5,20),cor([['9.43',10],['7.35',5],['8.37',5]],5,30)],
-  alerta:'Para chegar nesse tom, o clareamento precisa abrir para um fundo quente.'},
- {id:'bege-cappuccino',n:'Bege Cappuccino',fam:'iluminados',temp:'neutra-fria',cart:['Inverno','Verão suave'],fundo:[8],sw:['#4B3A2C','#A88A6A','#CDB592'],
-  steps:[esf([['6.0',5],['4.0',15]],6,20),cor([['9.03',15],['8.37',10]],6,30)]},
- {id:'canela',n:'Canela',fam:'castanhos',temp:'neutra-quente',cart:['Outono escuro'],fundo:[6,7],sw:['#2E1E15','#6C3F25','#955A3A'],
-  steps:[esf([['6.0',5],['4.0',15]],6,20),cor([['7.43',10],['7.7',5],['7.35',5]],6,30)]},
- {id:'caramelo',n:'Caramelo',fam:'castanhos',temp:'quente',cart:['Outono quente'],fundo:[8],sw:['#3A2619','#88532F','#B27443'],
-  steps:[esf([['6.0',5],['4.0',15],['0.33',5]],6,20),cor([['7.7',10],['7.43',5],['8.35',5]],5,20)]},
- {id:'chocolate',n:'Chocolate',fam:'castanhos',temp:'neutra-quente',cart:['Outono escuro'],fundo:[7],sw:['#2B1B13','#5C3926','#8A583D'],
-  steps:[esf([['6.0',5],['4.0',15]],6,20),cor([['6.77',10],['7.43',15]],6,30)]},
- {id:'dark-chocolate',n:'Dark Chocolate',fam:'castanhos',temp:'neutra-fria',cart:['Inverno puro'],fundo:[6,7],sw:['#19110D','#36241B','#5E3E2C'],
-  steps:[esf([['6.0',5],['4.0',15]],6,20),cor([['5.77',10],['7.43',10,'g',true]],6,30)],
-  rev:['A quantidade do 7.43 não aparece no original. O app sugere 10 g. Confirme antes de usar.']},
- {id:'cappuccino',n:'Cappuccino',fam:'castanhos',temp:'quente',cart:['Outono escuro'],fundo:[6,7],sw:['#1C1410','#3C291E','#7A4E33'],
-  steps:[esf([['6.0',5],['4.0',10],['0.3',5]],5,20),cor([['7.3',10],['7.35',5],['7.7',5]],5,30)],
-  rev:['No original, o OX do esfumado aparece como “5G”. O app considera 5V, como nas receitas parecidas.']},
- {id:'cafe',n:'Café',fam:'castanhos',temp:'neutra',cart:['Outono escuro','Inverno'],fundo:[6],sw:['#1E1511','#3A281F','#6B4532'],
-  steps:[esf([['4.0',15],['6.0',5]],6,20),cor([['6.77',15],['5.5',5]],6,30)]},
- {id:'conhaque',n:'Conhaque',fam:'castanhos',temp:'quente',cart:['Outono quente'],fundo:[7],sw:['#2A1C14','#683E23','#9A6134'],
-  steps:[esf([['4.0',15],['6.0',5]],6,20),cor([['7.43',10],['7.35',10],['7.7',5]],6,30)]},
- {id:'brunette-rose',n:'Brunette Rose',fam:'castanhos',temp:'fria',cart:['Verão'],fundo:[7,8],sw:['#2E1E1C','#784C50','#B98583'],
-  steps:[esf([['4.0',15],['6.0',5]],6,20),cor([['9.75',15],['8.35',5],['7.7',5],['7.35',5]],6,25)]},
- {id:'cobre-natural',n:'Cobre Natural',fam:'ruivos',temp:'quente',cart:['Outono quente'],fundo:[],sw:['#6A2E18','#A0502C','#C06A3E'],
-  paths:ruivo('9.0',[['Igora 6.77',45],['Igora 6.1',15]],20),rev:[REV_RUIVO]},
- {id:'acobreado',n:'Acobreado',fam:'ruivos',temp:'quente',cart:['Outono quente'],fundo:[],sw:['#7A3216','#B2511F','#CF6C30'],
-  paths:ruivo('10.0',[['Igora 7.77',60]],20),rev:[REV_RUIVO]},
- {id:'cobre-dourado',n:'Cobre Dourado',fam:'ruivos',temp:'quente',cart:['Outono quente','Primavera quente'],fundo:[],sw:['#9A4212','#DB6C1C','#F08F2E'],
-  paths:ruivo('10.0',[['Igora 8.77',60]],20),rev:[REV_RUIVO]},
- {id:'ruivo-dourado',n:'Ruivo Dourado',fam:'ruivos',temp:'quente',cart:['Primavera clara'],fundo:[],sw:['#A45A2E','#D6884F','#E9A66E'],
-  paths:ruivo('10.0',[['Igora 9.77',60]],30),rev:[REV_RUIVO]},
- {id:'ruivo-natural',n:'Ruivo Natural',fam:'ruivos',temp:'quente',cart:['Outono quente'],fundo:[],sw:['#8E4824','#C06D3B','#D88C56'],
-  paths:ruivo('10.0',[['Igora 9.77',45],['Igora 9.1',15]],30),
-  rev:[REV_RUIVO,'Para cabelo com coloração, a fórmula do original estava ambígua. O app usa a mesma do cabelo natural (45 g 9.77 + 15 g 9.1 + 60 ml OX 30V).']}
-];
-const byId=Object.fromEntries(R.map(r=>[r.id,r]));
+// As receitas ficam protegidas no banco e só são carregadas para quem tem acesso.
+let R=[];
+let byId={};
 
 const SEASONS=[
  {n:'Verão',sub:'Suave, frio e claro',pele:'Pele rosada',base:'Fundo natural mais claro, como 4.0, 5.0 e 6.0',txt:'Loiros e castanhos acinzentados, perolados e bege. Evite dourados intensos.',bar:['#E8DCC8','#C8B08E','#7D6352','#5A4436','#3A2B22']},
@@ -374,6 +300,9 @@ async function carregarConta(user){
   const {data:cfg}=await sb.from('config').select('chave,valor');
   cloud.config=Object.fromEntries((cfg||[]).map(x=>[x.chave,x.valor]));
   if(!cloud.produtos.includes('guia')){st.auth='semacesso';render();return}
+  const ct=await sb.from('conteudo').select('dados').eq('id','guia_pt').maybeSingle();
+  if(ct.error||!ct.data){st.auth='erro';render();return}
+  R=ct.data.dados.R||[];ESF_BASE=ct.data.dados.ESF_BASE||{};byId=Object.fromEntries(R.map(r=>[r.id,r]));
   st.canEdit=cloud.produtos.includes('admin');
   cloud.fichas={doc:id=>({
     set:async f=>{const {error}=await sb.from('fichas').insert(toRow(f));if(error)throw error},
@@ -399,7 +328,7 @@ async function carregarConta(user){
 async function enviarCodigo(email){
   st.authMsg='';st.loginEmail=email;st.auth='enviando';render();
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
-  if(error){st.auth='login';st.authMsg=error.status===429?'Muitos pedidos seguidos. Espere 1 minuto e tente de novo.':'Não foi possível enviar o e-mail. Confira o endereço e tente de novo.';render();return}
+  if(error){st.auth='login';const m=String(error.message||'');st.authMsg=error.status===429?'Muitos pedidos seguidos. Espere 1 minuto e tente de novo.':(/compra/i.test(m)||error.status===403||error.status===422)?'Não encontramos uma compra ativa para este e-mail. Use o mesmo e-mail da compra na Hotmart. Se você acabou de comprar, espere alguns minutos.':'Não foi possível enviar o e-mail. Confira o endereço e tente de novo.';render();return}
   st.auth='codigo';render();
 }
 async function confirmarCodigo(token){
@@ -471,6 +400,24 @@ async function ask(){
   st.asking=false;render();
 }
 
+const PDFS=[['guia/Guia-de-Lavatorio-2027.pdf','Português','PT'],['guia/Guia-de-Matizacion-2027-ES.pdf','Español','ES'],['guia/Toning-Guide-2027-EN.pdf','English','EN']];
+async function baixarPdf(path){
+  const w=window.open('','_blank');
+  const {data,error}=await sb.storage.from('entregaveis').createSignedUrl(path,3600,{download:path.split('/').pop()});
+  if(error||!data){if(w)w.close();alert('O PDF ainda não está disponível. Avise a equipe da Thays.');return}
+  if(w)w.location.href=data.signedUrl;else location.href=data.signedUrl;
+}
+async function enviarPdf(file,path){
+  if(!file)return;
+  if(file.type!=='application/pdf'){alert('Envie um arquivo PDF.');return}
+  st.admin.msg='Enviando PDF…';render();
+  const {error}=await sb.storage.from('entregaveis').upload(path,file,{upsert:true,contentType:'application/pdf'});
+  st.admin.msg=error?'Não foi possível enviar: '+error.message:'PDF enviado. As alunas já podem baixar.';render();
+}
+function pdfBox(){
+  return `<div class="step"><div class="step-h"><h3>Guia em PDF</h3><span>Para consultar ou imprimir</span></div>
+    <div class="row" style="flex-wrap:wrap">${PDFS.map(([p,l])=>`<button class="btn small" data-act="pdf" data-v="${p}">⬇ ${l}</button>`).join('')}</div></div>`;
+}
 /* ---------- telas de acesso e conta ---------- */
 function viewAuth(){
   const m=st.authMsg?`<div class="msg" role="alert">${esc(st.authMsg)}</div>`:'';
@@ -513,6 +460,8 @@ function viewConta(){
       <p class="label">Link de compra do guia</p><input class="inp" name="compra_url" value="${esc(c.compra_url||'')}">
       <p class="label">WhatsApp do suporte (só números, com DDD)</p><input class="inp" name="suporte_whatsapp" value="${esc(c.suporte_whatsapp||'')}" inputmode="numeric" placeholder="5586999999999">
       <button class="btn full" type="submit">Salvar links</button></form></div>
+    <div class="step"><div class="step-h"><h3>PDFs para download</h3><span>Envie ou troque o arquivo de cada idioma</span></div>
+      ${PDFS.map(([p,l,c])=>`<div class="adm-row"><div><b>${l}</b><small>${p.split('/').pop()}</small></div><label class="btn ghost small" style="cursor:pointer">Enviar PDF<input type="file" accept="application/pdf" data-pdfup="${p}" hidden></label></div>`).join('')}</div>
     <p class="hint">Fotos de referência: abra uma cor e toque em “📷 Usar foto real”.</p>`;
   }
   return `<div class="sheet" role="dialog" aria-modal="true" aria-label="Minha conta">
@@ -520,7 +469,7 @@ function viewConta(){
    <div class="wrap" style="padding-bottom:40px">
     <p style="color:var(--muted);margin-top:14px">${esc(u.email||'')}</p>
     <h2 class="sec" style="margin-top:10px">Meus produtos</h2>
-    <div class="prodcard"><span style="font-size:26px">📖</span><div><b>Guia de Lavatório 2027</b><small>Acesso ativo · este app</small></div></div>
+    <div class="prodcard"><span style="font-size:26px">📖</span><div style="flex:1"><b>Guia de Lavatório 2027</b><small>Acesso ativo · app + PDF</small></div><button class="btn small" data-act="pdf" data-v="guia/Guia-de-Lavatorio-2027.pdf">⬇ PDF</button></div>
     ${has('curso')?`<div class="prodcard"><span style="font-size:26px">🔥</span><div style="flex:1"><b>Curso Viver de Mechas</b><small>${c.curso_url?'Aulas, módulos e certificado':'As aulas aparecem aqui assim que forem liberadas'}</small></div>${c.curso_url?`<a class="btn small" style="text-decoration:none" href="${esc(c.curso_url)}" target="_blank" rel="noopener">Abrir</a>`:''}</div>`
       :`<div class="prodcard"><span style="font-size:26px">✨</span><div style="flex:1"><b>Mais da Thays</b><small>Novos cursos e mentorias em breve</small></div><a class="btn ghost small" style="text-decoration:none" href="https://thaysfernandes.com.br/" target="_blank" rel="noopener">Ver todos</a></div>`}
     ${standalone?'':`<h2 class="sec">Instalar no celular</h2><div class="step">${installEvt?'<button class="btn full" data-act="instalar">Instalar o app</button>':ios?'<p style="margin:0">No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>':'<p style="margin:0">No menu do navegador, toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>'}</div>`}
@@ -852,8 +801,8 @@ function viewFichas(){
   ${list||'<div class="empty">Nenhuma ficha ainda. A primeira aparece aqui assim que você salvar.</div>'}`;
 }
 function viewGuia(){
-  const revs=R.filter(r=>r.rev).flatMap(r=>r.rev.map(x=>[x===REV_RUIVO?'Ruivos':r.n,x])).filter((v,i,a)=>a.findIndex(y=>y[1]===v[1])===i);
-  return `<h2 class="sec" style="margin-top:18px">Fundos de clareamento</h2>
+  const revs=R.filter(r=>r.rev).flatMap(r=>r.rev.map(x=>[(r.fam==='ruivos'&&r.rev[0]===x)?'Ruivos':r.n,x])).filter((v,i,a)=>a.findIndex(y=>y[1]===v[1])===i);
+  return `${pdfBox()}<h2 class="sec" style="margin-top:18px">Fundos de clareamento</h2>
   <div class="scroll"><table class="ref"><tr><th>Nível</th><th>Cor natural</th><th>Fundo que aparece</th></tr>
   ${[10,9,8,7,6,5,4,3,2,1].map(n=>`<tr><td><b>${n}.0</b></td><td>${FUNDOS[n][0]}</td><td><span class="sw" style="background:${FUNDOS[n][2]}"></span>${FUNDOS[n][1]}</td></tr>`).join('')}</table></div>
 
@@ -985,6 +934,7 @@ document.addEventListener('click',e=>{
   else if(a==='sair'){sb.auth.signOut().finally(()=>location.replace(location.pathname));return}
   else if(a==='relogin'){st.auth='login';st.authMsg=''}
   else if(a==='instalar'){if(installEvt){installEvt.prompt();installEvt=null}}
+  else if(a==='pdf'){baixarPdf(v);return}
   else if(a==='admtoggle'){const x=st.admin.lista.find(y=>y.id===v);if(x){const novo=x.status==='ativo'?'cancelado':'ativo';sb.from('acessos').update({status:novo,atualizado_em:new Date().toISOString()}).eq('id',v).then(({error})=>{if(!error)x.status=novo;st.admin.msg=error?'Não foi possível alterar.':'';render()})}return}
   render();
 });
@@ -997,6 +947,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.pdfup){const file=t.files&&t.files[0];t.value='';enviarPdf(file,t.dataset.pdfup);return}
   if(t.dataset.reffoto){const file=t.files&&t.files[0];t.value='';setRef(file,t.dataset.reffoto);return}
   if(t.dataset.foto){const file=t.files&&t.files[0];t.value='';addFoto(file,t.dataset.foto);return}
   if(t.form&&t.form.id==='fform'&&t.name){st.draft[t.name]=t.value;return}
