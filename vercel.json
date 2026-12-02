@@ -1,0 +1,69 @@
+{
+  "redirects": [
+    {
+      "source": "/guia",
+      "destination": "/app-guia-de-lavatorio/",
+      "permanent": true
+    },
+    {
+      "source": "/guia/:path*",
+      "destination": "/app-guia-de-lavatorio/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/es",
+      "destination": "/app-guia-de-lavatorio/es/",
+      "permanent": true
+    },
+    {
+      "source": "/es/",
+      "destination": "/app-guia-de-lavatorio/es/",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/app-guia-de-lavatorio/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/app-guia-de-lavatorio/en/",
+      "permanent": true
+    },
+    {
+      "source": "/bio",
+      "destination": "/links/",
+      "permanent": true
+    },
+    {
+      "source": "/link-bio-thays",
+      "destination": "/links/",
+      "permanent": true
+    },
+    {
+      "source": "/link-bio-thays/",
+      "destination": "/links/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/app/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}
