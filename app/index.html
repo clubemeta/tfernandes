@@ -199,6 +199,10 @@ ol.safe li{margin:6px 0}
 .status.ativo{background:#DCEFD9;color:#2F5E31}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
 .kpi{background:var(--surface);border-radius:16px;padding:12px 14px}
+small.uso{display:block;margin-top:3px;color:var(--ink);opacity:.8}
+small.uso.nunca{color:#A0442C;opacity:1;font-weight:600}
+.meter{height:6px;border-radius:3px;background:rgba(111,74,69,.12);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:#B98A55;border-radius:3px}
 .kpi span{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .kpi b{display:block;font-family:Oswald,sans-serif;font-size:30px;font-weight:500;line-height:1.1;margin:4px 0 2px}
 .kpi small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
@@ -396,6 +400,17 @@ async function carregarConta(user){
   st.fichas=(fs.data||[]).map(fromRow);
   st.refs=Object.fromEntries((rf.data||[]).map(r=>[r.cor,r.path]).filter(([k,v])=>byId[k]&&isAssetId(v)));
   st.cloud=fs.error?'local':'nuvem';st.auth='ok';render();
+  const hoje=new Date().toISOString().slice(0,10),kA='gl27-abrir-'+user.id;
+  if(LS.get(kA)!==hoje){LS.set(kA,hoje);registrar('abrir')}
+}
+/* ---------- atividade da aluna (para o painel) ---------- */
+const _reg={};
+function registrar(tipo,ref){
+  if(!sb||!cloud.user)return;
+  const k=tipo+':'+(ref||''),t=Date.now();
+  if(_reg[k]&&t-_reg[k]<(tipo==='aba'?6e5:6e4))return;
+  _reg[k]=t;
+  sb.from('atividade').insert({tipo,ref:ref?String(ref).slice(0,60):null}).then(()=>{},()=>{});
 }
 async function enviarCodigo(email){
   st.authMsg='';st.loginEmail=email;st.auth='enviando';render();
@@ -474,6 +489,7 @@ async function ask(){
 
 const PDFS=[['guia/Guia-de-Lavatorio-2027.pdf','Português','PT'],['guia/Guia-de-Matizacion-2027-ES.pdf','Español','ES'],['guia/Toning-Guide-2027-EN.pdf','English','EN']];
 async function baixarPdf(path){
+  registrar('pdf',(PDFS.find(x=>x[0]===path)||[,,''])[2]);
   const w=window.open('','_blank');
   const {data,error}=await sb.storage.from('entregaveis').createSignedUrl(path,3600,{download:path.split('/').pop()});
   if(error||!data){if(w)w.close();alert(T('O PDF ainda não está disponível. Avise a equipe da Thays.'));return}
@@ -545,14 +561,28 @@ async function carregarPainel(){
     q('contatos','email,nome,whatsapp,idioma,origem,optout,criado_em','criado_em'),
     q('fila_emails','id,email,sequencia,passo,status,motivo,agendado_para,enviado_em','agendado_para'),
     sb.from('webhook_log').select('id,recebido_em,evento,email,resultado').order('id',{ascending:false}).limit(40)]);
-  const err=[cp,ac,ld,ct,fe,wh].find(r=>r.error);
-  st.pn.dados={compras:cp.data||[],acessos:ac.data||[],leads:ld.data||[],contatos:ct.data||[],fila:fe.data||[],webhook:wh.data||[],em:new Date()};
+  const [at,co]=await Promise.all([sb.rpc('painel_alunas'),sb.rpc('painel_cores',{dias:30})]);
+  const err=[cp,ac,ld,ct,fe,wh,at,co].find(r=>r.error);
+  const ativ={};(at.data||[]).forEach(x=>{ativ[x.email]=x});
+  st.pn.dados={compras:cp.data||[],acessos:ac.data||[],leads:ld.data||[],contatos:ct.data||[],fila:fe.data||[],webhook:wh.data||[],ativ,cores:co.data||[],em:new Date()};
   st.admin.lista=st.pn.dados.acessos;
   st.pn.erro=err?'Parte dos dados não carregou: '+err.error.message:'';
   st.pn.carregando=false;render();
 }
+function waLink(num,utm){let n=String(num||'').replace(/\D/g,'');if(!n)return '';
+  const eur=/moeda=EUR/.test(utm||'');
+  if(n.length===9&&/^9/.test(n)&&eur)n='351'+n; else if(/^\d{10,11}$/.test(n))n='55'+n;
+  return 'https://wa.me/'+n}
 const dataBR=d=>d?new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
 const dinheiro=(v,m)=>{try{return new Intl.NumberFormat('pt-BR',{style:'currency',currency:m||'BRL'}).format(v||0)}catch(e){return (m||'')+' '+(v||0)}};
+const desdeTxt=d=>{if(!d)return 'nunca';const h=(Date.now()-Date.parse(d))/36e5;return h<1?'agora há pouco':h<24?'há '+Math.floor(h)+' h':'há '+Math.floor(h/24)+(h<48?' dia':' dias')};
+const pl=(n,u,p)=>`${n} ${n===1?u:p}`;
+function linhaUso(x){
+  if(!x||!x.ultimo_login)return '<small class="uso nunca">Ainda não entrou no app</small>';
+  const ult=x.ultima_atividade&&Date.parse(x.ultima_atividade)>Date.parse(x.ultimo_login)?x.ultima_atividade:x.ultimo_login;
+  const p=[`Último uso ${desdeTxt(ult)}`,`${x.dias_ativos_30} ${x.dias_ativos_30===1?'dia':'dias'} de uso (30d)`,pl(x.receitas,'receita aberta','receitas abertas'),pl(x.timers,'timer','timers'),pl(x.fichas,'ficha','fichas'),pl(x.perguntas_ia,'pergunta à IA','perguntas à IA'),x.pdfs?'baixou o PDF':'não baixou o PDF'];
+  return `<small class="uso">${p.join(' · ')}</small>`;
+}
 function kpi(label,valor,sub){return `<div class="kpi"><span>${label}</span><b>${valor}</b>${sub?`<small>${sub}</small>`:''}</div>`}
 function csvBaixar(nome,linhas){
   const csv='﻿'+linhas.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
@@ -594,6 +624,12 @@ function viewPainel(){
       <div class="bars">${porDia.map((n,i)=>`<div class="barc" title="${dias[i].slice(8,10)}/${dias[i].slice(5,7)}: ${n}"><i style="height:${Math.round(n/mx*100)}%"></i><small>${dias[i].slice(8,10)}</small></div>`).join('')}</div></div>
     <div class="step"><div class="step-h"><h3>Por produto</h3><span>vendas aprovadas</span></div>
       ${Object.entries(prods).map(([n,q])=>`<div class="adm-row"><b>${esc(n)}</b><span>${q}</span></div>`).join('')||'<p class="hint">Nenhuma venda ainda.</p>'}</div>
+    ${(()=>{const nunca=D.acessos.filter(a=>a.status==='ativo'&&!(D.ativ[a.email.toLowerCase()]||{}).ultimo_login);
+      const zap=e=>{const l=D.leads.find(x=>x.email===e&&x.whatsapp)||D.contatos.find(x=>x.email===e&&x.whatsapp);return l?waLink(l.whatsapp,l.utm):''};
+      return `<div class="step"><div class="step-h"><h3>Compraram e não entraram</h3><span>chame no WhatsApp para evitar reembolso</span></div>
+      ${nunca.map(a=>{const w=zap(a.email);return `<div class="adm-row"><div><b>${esc(a.nome||a.email)}</b><small>${esc(a.email)} · liberado ${desdeTxt(a.atualizado_em)}</small></div><div style="display:flex;gap:6px"><button class="btn ghost small" data-act="pnboas" data-v="${esc(a.email)}">Reenviar boas-vindas</button>${w?`<a class="btn ghost small" style="text-decoration:none" target="_blank" rel="noopener" href="${w}">WhatsApp</a>`:''}</div></div>`}).join('')||'<p class="hint">Todas as alunas já entraram no app. 🎉</p>'}</div>`})()}
+    <div class="step"><div class="step-h"><h3>Cores mais abertas</h3><span>últimos 30 dias · ideia de conteúdo</span></div>
+      ${(()=>{const mx=Math.max(1,...D.cores.map(c=>c.aberturas));return D.cores.slice(0,10).map(c=>`<div class="adm-row"><div style="flex:1"><b>${esc(byId[c.cor]?byId[c.cor].n:c.cor)}</b><div class="meter"><i style="width:${Math.round(c.aberturas/mx*100)}%"></i></div></div><span>${c.aberturas} · ${c.alunas} ${c.alunas===1?'aluna':'alunas'}</span></div>`).join('')||'<p class="hint">Ainda sem dados. Aparece conforme as alunas abrem as receitas.</p>'})()}</div>
     <div class="step"><div class="step-h"><h3>Últimas vendas</h3></div>${linhasVendas(aprov.slice(0,8))}</div>
     <div class="step"><div class="step-h"><h3>Integração Hotmart</h3><span>últimos avisos recebidos</span></div>
       ${D.webhook.slice(0,6).map(w=>`<div class="adm-row"><div><b>${esc(w.evento||'—')}</b><small>${esc(w.email||'')} · ${dataBR(w.recebido_em)}</small></div><span class="status ${/erro|invalido/.test(w.resultado)?'':'ativo'}">${esc((w.resultado||'').split(' |')[0].slice(0,28))}</span></div>`).join('')||'<p class="hint">Nenhum aviso ainda.</p>'}</div>`;
@@ -607,7 +643,7 @@ function viewPainel(){
   }
   if(P.sec==='alunas'){
     const Lst=D.acessos,q=st.admin.q.toLowerCase();
-    const rows=Lst.filter(x=>!q||x.email.includes(q)||(x.nome||'').toLowerCase().includes(q)).slice(0,300).map(x=>`<div class="adm-row"><div><b>${esc(x.email)}</b><small>${esc(x.nome||'')} · ${x.produto==='curso'?'Curso':'Guia'} · ${esc(x.origem)} · ${dataBR(x.atualizado_em)}</small></div>
+    const rows=Lst.filter(x=>!q||x.email.includes(q)||(x.nome||'').toLowerCase().includes(q)).slice(0,300).map(x=>`<div class="adm-row"><div><b>${esc(x.email)}</b><small>${esc(x.nome||'')} · ${x.produto==='curso'?'Curso':'Guia'} · ${esc(x.origem)} · ${dataBR(x.atualizado_em)}</small>${linhaUso(D.ativ[x.email.toLowerCase()])}</div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="status ${x.status}">${esc(x.status)}</span>
       <button class="btn ghost small" data-act="pnboas" data-v="${esc(x.email)}">Reenviar boas-vindas</button>
       <button class="btn ghost small" data-act="admtoggle" data-v="${x.id}">${x.status==='ativo'?'Bloquear':'Liberar'}</button></div></div>`).join('');
@@ -626,7 +662,7 @@ function viewPainel(){
     corpo=`<input class="inp" data-in="pnq" placeholder="Buscar por nome ou e-mail" value="${esc(P.q)}">
       <div class="step"><div class="step-h"><h3>${L.length} leads · ${L.filter(l=>comprou.has(l.email)).length} compraram</h3><button class="btn ghost small" data-act="pncsv" data-v="leads">Baixar planilha</button></div>
       ${L.slice(0,200).map(l=>{const u=new URLSearchParams(l.utm||'');const fonte=u.get('utm_source')||u.get('src')||'direto';return `<div class="adm-row"><div><b>${esc(l.nome)}</b><small>${esc(l.email)}${l.whatsapp?' · '+esc(l.whatsapp):''} · ${esc(orig[l.origem]||l.origem)} · ${esc(fonte)}${u.get('utm_content')?' / '+esc(u.get('utm_content')):''} · ${dataBR(l.criado_em)}</small></div>
-        <div style="display:flex;gap:6px;align-items:center">${comprou.has(l.email)?'<span class="status ativo">comprou</span>':''}${l.whatsapp?`<a class="btn ghost small" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${String(l.whatsapp).replace(/\D/g,'').replace(/^(?!55)(\d{10,11})$/,'55$1')}">WhatsApp</a>`:''}</div></div>`}).join('')||'<p class="hint">Nenhum lead ainda.</p>'}</div>`;
+        <div style="display:flex;gap:6px;align-items:center">${comprou.has(l.email)?'<span class="status ativo">comprou</span>':''}${l.whatsapp?`<a class="btn ghost small" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(l.whatsapp,l.utm)}">WhatsApp</a>`:''}</div></div>`}).join('')||'<p class="hint">Nenhum lead ainda.</p>'}</div>`;
   }
   if(P.sec==='emails'){
     const porSeq={};D.fila.forEach(f=>{const s=porSeq[f.sequencia]=porSeq[f.sequencia]||{enviado:0,pendente:0,cancelado:0,erro:0};s[f.status]=(s[f.status]||0)+1});
@@ -1093,16 +1129,16 @@ document.addEventListener('click',e=>{
   unlockAudio();
   if(a!=='rmfoto'&&a!=='export')st.msg='';
   if(a==='tab'&&v==='painel'&&!st.pn.dados&&!st.pn.carregando)carregarPainel();
-  if(a==='tab'){st.tab=v;st.open=null;window.scrollTo(0,0)}
+  if(a==='tab'){st.tab=v;st.open=null;window.scrollTo(0,0);if(v!=='painel')registrar('aba',v)}
   else if(a==='filter'){st[b.dataset.g]=v}
   else if(a==='onlyfav'){st.onlyFav=!st.onlyFav}
   else if(a==='fav'){st.favs=st.favs.includes(v)?st.favs.filter(x=>x!==v):[...st.favs,v];savePrefs()}
-  else if(a==='open'){st.open=v;st.esfBase='receita';st.path='natural'}
+  else if(a==='open'){st.open=v;st.esfBase='receita';st.path='natural';registrar('receita',v)}
   else if(a==='close'){st.open=null}
   else if(a==='vol'){st.vol=v;savePrefs()}
   else if(a==='path'){st.path=v}
-  else if(a==='start'){const r=byId[st.open],s=stepsOf(r)[+b.dataset.i];startTimer(`${r.n} · ${s.t}`,s.min);b.textContent='Timer iniciado ✓';updateBar();return}
-  else if(a==='quick'){startTimer(b.dataset.l,v.split(',').map(Number))}
+  else if(a==='start'){const r=byId[st.open],s=stepsOf(r)[+b.dataset.i];startTimer(`${r.n} · ${s.t}`,s.min);registrar('timer',r.id);b.textContent='Timer iniciado ✓';updateBar();return}
+  else if(a==='quick'){startTimer(b.dataset.l,v.split(',').map(Number));registrar('timer','rapido')}
   else if(a==='tpause'){const t=st.timers.find(x=>x.id===v);t.rem=t.endAt-Date.now();t.state='stop';save()}
   else if(a==='tresume'){const t=st.timers.find(x=>x.id===v);t.endAt=Date.now()+t.rem;t.state='run';save();keepAwake(true)}
   else if(a==='tnext'){const t=st.timers.find(x=>x.id===v);t.idx++;t.endAt=Date.now()+t.stages[t.idx]*60000;t.state='run';save();keepAwake(true)}
@@ -1116,7 +1152,7 @@ document.addEventListener('click',e=>{
     else LS.set('gl27-fichas',st.fichas);
     if(f&&f.fotos&&cloud.assets)f.fotos.filter(p=>isAssetId(p.id)).forEach(p=>cloud.assets.delete(p.id).catch(()=>{}));
   }
-  else if(a==='refazer'){const f=st.fichas.find(x=>x.id===v);if(f&&byId[f.cor]){if(VOL[f.vol])st.vol=f.vol;st.open=f.cor;st.esfBase=f.nat&&ESF_BASE[f.nat]?String(f.nat):'receita';st.path='natural'}}
+  else if(a==='refazer'){const f=st.fichas.find(x=>x.id===v);if(f&&byId[f.cor]){if(VOL[f.vol])st.vol=f.vol;st.open=f.cor;st.esfBase=f.nat&&ESF_BASE[f.nat]?String(f.nat):'receita';st.path='natural';registrar('receita',f.cor)}}
   else if(a==='rmfoto'){e.preventDefault();st.draft.fotos=(st.draft.fotos||[]).filter(p=>p.id!==v);if(cloud.assets&&isAssetId(v))cloud.assets.delete(v).catch(()=>{})}
   else if(a==='export'){exportCSV();return}
   else if(a==='rmref'){rmRef(v);return}
@@ -1136,7 +1172,7 @@ document.addEventListener('click',e=>{
   else if(a==='pncancela'){sb.from('fila_emails').update({status:'cancelado',motivo:'cancelado no painel'}).eq('id',+v).then(()=>carregarPainel());return}
   else if(a==='pncsv'){const D=st.pn.dados;if(!D)return;
     if(v==='vendas')csvBaixar('vendas.csv',[['Data','Nome','E-mail','Produto','Oferta','Valor','Moeda','Status','Transação'],...D.compras.map(c=>[c.criado_em,c.nome,c.email,PROD_NOME[c.produto_id]||c.produto_nome,c.oferta,c.valor,c.moeda,c.status,c.transacao])]);
-    if(v==='alunas')csvBaixar('alunas.csv',[['E-mail','Nome','Produto','Status','Origem','Atualizado'],...D.acessos.map(x=>[x.email,x.nome,x.produto,x.status,x.origem,x.atualizado_em])]);
+    if(v==='alunas')csvBaixar('alunas.csv',[['E-mail','Nome','Produto','Status','Origem','Atualizado','Primeiro login','Último login','Última atividade','Dias de uso (30d)','Receitas abertas','Timers','PDF baixado','Perguntas à IA','Fichas','Favoritos'],...D.acessos.map(x=>{const u=D.ativ[x.email.toLowerCase()]||{};return [x.email,x.nome,x.produto,x.status,x.origem,x.atualizado_em,u.primeiro_login,u.ultimo_login,u.ultima_atividade,u.dias_ativos_30,u.receitas,u.timers,u.pdfs,u.perguntas_ia,u.fichas,u.favoritos]})]);
     if(v==='leads')csvBaixar('leads.csv',[['Data','Nome','E-mail','WhatsApp','Origem','UTM'],...D.leads.map(l=>[l.criado_em,l.nome,l.email,l.whatsapp,l.origem,l.utm])]);
     return}
   else if(a==='admtoggle'){const x=st.admin.lista.find(y=>y.id===v);if(x){const novo=x.status==='ativo'?'cancelado':'ativo';sb.from('acessos').update({status:novo,atualizado_em:new Date().toISOString()}).eq('id',v).then(({error})=>{if(!error)x.status=novo;st.admin.msg=error?'Não foi possível alterar.':'';render()})}return}
